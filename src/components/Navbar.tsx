@@ -17,7 +17,13 @@ const Navbar = ({
   return (
     <header className="bg-primary text-white py-4 px-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-xl font-semibold">{title}</h1>
+        <div className="h-8">
+          <img 
+            src="/lovable-uploads/1d605f69-7af3-4c01-8d56-72ab57cbe5e4.png" 
+            alt="Bättrekoll.se" 
+            className="h-full"
+          />
+        </div>
         <div className="relative">
           <button
             className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-white hover:bg-opacity-10"
