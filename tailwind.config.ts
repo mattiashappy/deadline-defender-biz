@@ -68,7 +68,12 @@ export default {
           light: '#5e4d8b', // Lighter shade
           dark: '#2a2341', // Darker shade
           accent: '#8a6fb2', // Accent purple
+          50: '#f5f3fa', // Very light purple for backgrounds
         },
+        appGreen: {
+          DEFAULT: '#4caf50',
+          light: '#81c784',
+        }
       },
 			borderRadius: {
 				lg: 'var(--radius)',
