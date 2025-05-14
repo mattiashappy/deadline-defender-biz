@@ -27,7 +27,7 @@ const CategorySelector = ({
           className={cn(
             "flex items-center justify-center px-4 py-2 whitespace-nowrap rounded-full text-sm transition-all",
             activeCategory === category.id
-              ? "bg-appGreen text-white"
+              ? "bg-primary text-white"
               : "bg-gray-100 text-gray-700 hover:bg-gray-200"
           )}
           onClick={() => onCategoryChange(category.id)}

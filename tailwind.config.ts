@@ -63,12 +63,12 @@ export default {
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
 				},
-        appGreen: {
-          DEFAULT: '#004d33', // Dark green
-          light: '#00734d', // Medium green
-          accent: '#4caf50', // Accent green
+        purple: {
+          DEFAULT: '#392f5a', // Main purple color
+          light: '#5e4d8b', // Lighter shade
+          dark: '#2a2341', // Darker shade
+          accent: '#8a6fb2', // Accent purple
         },
-        appGold: '#ffc107', // Gold accent
       },
 			borderRadius: {
 				lg: 'var(--radius)',

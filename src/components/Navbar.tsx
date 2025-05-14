@@ -15,7 +15,7 @@ const Navbar = ({
   onNotificationClick
 }: NavbarProps) => {
   return (
-    <header className="bg-appGreen text-white py-4 px-4">
+    <header className="bg-primary text-white py-4 px-4">
       <div className="flex items-center justify-between">
         <h1 className="text-xl font-semibold">{title}</h1>
         <div className="relative">
@@ -31,9 +31,9 @@ const Navbar = ({
         </div>
       </div>
       <div className="h-1 mt-4 flex">
-        <div className="flex-1 bg-appGreen-accent"></div>
-        <div className="flex-1 bg-appGold"></div>
-        <div className="flex-1 bg-appGreen-accent"></div>
+        <div className="flex-1 bg-accent"></div>
+        <div className="flex-1 bg-purple-accent"></div>
+        <div className="flex-1 bg-accent"></div>
       </div>
     </header>
   );

@@ -4,6 +4,7 @@ import { Calendar, Clock, AlertCircle, FileText, X } from 'lucide-react';
 import { Task } from './TaskCard';
 import { format } from 'date-fns';
 import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
 interface TaskDetailProps {
   task: Task | null;
@@ -70,7 +71,7 @@ const TaskDetail = ({ task, onClose, onComplete }: TaskDetailProps) => {
             <Button 
               className={cn(
                 "w-full",
-                !task.isCompleted ? "bg-appGreen hover:bg-appGreen-light" : "bg-gray-300 hover:bg-gray-400"
+                !task.isCompleted ? "bg-primary hover:bg-primary/90" : "bg-gray-300 hover:bg-gray-400"
               )}
               onClick={() => {
                 onComplete(task.id);

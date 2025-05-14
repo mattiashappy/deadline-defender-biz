@@ -33,13 +33,13 @@ const BottomNav = ({ activePath, onNavChange }: BottomNavProps) => {
               key={item.path}
               className={cn(
                 "flex flex-col items-center py-2 px-3 w-full",
-                isActive ? "text-appGreen" : "text-gray-500"
+                isActive ? "text-primary" : "text-gray-500"
               )}
               onClick={() => onNavChange(item.path)}
             >
-              <item.icon size={22} className={isActive ? "fill-appGreen-light stroke-appGreen" : ""} />
+              <item.icon size={22} className={isActive ? "fill-primary/20 stroke-primary" : ""} />
               <span className="text-xs mt-1">{item.label}</span>
-              {isActive && <span className="absolute bottom-0 w-10 h-0.5 bg-appGreen"></span>}
+              {isActive && <span className="absolute bottom-0 w-10 h-0.5 bg-primary"></span>}
             </button>
           );
         })}
