@@ -15,6 +15,8 @@ const BusinessOverview = ({
   hasUpcomingPayments = false 
 }: BusinessOverviewProps) => {
   const isNegativeBalance = accountBalance < 0;
+  const upcomingPaymentAmount = 6420; // Arbetsgivaravgift
+  const totalPotentialDebt = Math.abs(accountBalance) + upcomingPaymentAmount;
   
   return (
     <div className="bg-white p-5 rounded-lg shadow mb-6">
@@ -51,10 +53,17 @@ const BusinessOverview = ({
           {hasUpcomingPayments && (
             <div className="bg-amber-100 text-amber-800 text-xs py-1 px-2 rounded flex items-center">
               <AlertCircle className="h-3 w-3 mr-1" />
-              <span>Kommande betalning</span>
+              <span>Arbetsgivaravgift: {upcomingPaymentAmount.toLocaleString('sv-SE')} kr</span>
             </div>
           )}
         </div>
+        
+        {isNegativeBalance && hasUpcomingPayments && (
+          <div className="mt-2 text-xs text-red-600">
+            <AlertCircle className="h-3 w-3 mr-1 inline" />
+            Om betalning inte sker kommer skulden att öka till {totalPotentialDebt.toLocaleString('sv-SE')} kr och räntan kan höjas till 18,75%.
+          </div>
+        )}
       </div>
     </div>
   );

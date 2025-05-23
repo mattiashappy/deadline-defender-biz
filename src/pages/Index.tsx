@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import Navbar from '@/components/Navbar';
-import TaskFilter from '@/components/TaskFilter';
 import CategorySelector from '@/components/CategorySelector';
 import { Task } from '@/components/TaskCard';
 import TaskDetail from '@/components/TaskDetail';
@@ -196,8 +195,6 @@ const Index = () => {
           onAddTask={handleAddTask}
           taskCount={filteredTasks.length}
         />
-        
-        <TaskFilter />
         
         <CategorySelector 
           categories={categories} 

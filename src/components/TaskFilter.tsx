@@ -13,10 +13,9 @@ const TaskFilter = () => {
     <div className="mb-4 flex justify-end">
       <Popover>
         <PopoverTrigger asChild>
-          <button className="flex items-center text-sm text-amber-700 hover:text-amber-800 transition-colors">
-            <AlertTriangle className="h-4 w-4 mr-1" />
-            <span>Straffavgifter att undvika</span>
-            <Info className="h-3 w-3 ml-1 text-gray-500" />
+          <button className="flex items-center text-sm text-gray-600 hover:text-gray-800 transition-colors">
+            <Info className="h-4 w-4 mr-1" />
+            <span>Hur fungerar straffavgifter</span>
           </button>
         </PopoverTrigger>
         <PopoverContent className="w-80 p-4">
