@@ -138,7 +138,7 @@ const Index = () => {
         description: `${overdueTasks.length} uppgifter behöver din uppmärksamhet`,
         action: {
           label: "Visa",
-          onClick: () => setActiveFilter('overdue')
+          onClick: () => console.log("Visa försenade uppgifter")
         }
       });
     } else {
