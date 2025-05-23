@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Home, Calendar, Bell, Settings } from 'lucide-react';
@@ -29,7 +30,7 @@ const BottomNav = ({ activePath, onNavChange }: BottomNavProps) => {
             >
               <Home size={20} />
             </button>
-            <span className="text-xs">Home</span>
+            <span className="text-xs">Hem</span>
           </Link>
         </li>
         <li>
@@ -43,7 +44,7 @@ const BottomNav = ({ activePath, onNavChange }: BottomNavProps) => {
             >
               <Calendar size={20} />
             </button>
-            <span className="text-xs">Calendar</span>
+            <span className="text-xs">Kalender</span>
           </Link>
         </li>
         <li>
@@ -57,7 +58,7 @@ const BottomNav = ({ activePath, onNavChange }: BottomNavProps) => {
             >
               <Bell size={20} />
             </button>
-            <span className="text-xs">Alerts</span>
+            <span className="text-xs">Aviseringar</span>
           </Link>
         </li>
         <li>
@@ -71,7 +72,7 @@ const BottomNav = ({ activePath, onNavChange }: BottomNavProps) => {
             >
               <Settings size={20} />
             </button>
-            <span className="text-xs">Settings</span>
+            <span className="text-xs">Inställningar</span>
           </Link>
         </li>
       </ul>
