@@ -9,9 +9,9 @@ interface TaskFilterProps {
 
 const TaskFilter = ({ activeFilter, onFilterChange }: TaskFilterProps) => {
   const filters = [
-    { id: 'all', label: 'All' },
-    { id: 'upcoming', label: 'Upcoming' },
-    { id: 'overdue', label: 'Overdue' }
+    { id: 'all', label: 'Alla' },
+    { id: 'upcoming', label: 'Kommande' },
+    { id: 'overdue', label: 'Försenade' }
   ];
 
   return (

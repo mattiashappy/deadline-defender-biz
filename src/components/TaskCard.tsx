@@ -3,6 +3,7 @@ import React from 'react';
 import { Calendar, AlertCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { formatDistanceToNow } from 'date-fns';
+import { sv } from 'date-fns/locale';
 
 export interface Task {
   id: string;
@@ -54,9 +55,9 @@ const TaskCard = ({ task, onComplete, onClick }: TaskCardProps) => {
         <div className="flex items-center text-sm mt-2 text-gray-500">
           <Calendar className="h-4 w-4 mr-1" />
           <span className={deadlineClassName}>
-            {daysRemaining === 0 ? 'Due today' : 
-             daysRemaining < 0 ? `Overdue by ${Math.abs(daysRemaining)} days` : 
-             `Due in ${formatDistanceToNow(task.dueDate, { addSuffix: false })}`}
+            {daysRemaining === 0 ? 'Förfaller idag' : 
+             daysRemaining < 0 ? `Försenad med ${Math.abs(daysRemaining)} dagar` : 
+             `Förfaller om ${formatDistanceToNow(task.dueDate, { addSuffix: false, locale: sv })}`}
           </span>
         </div>
       </div>

@@ -17,32 +17,32 @@ interface Alert {
 const mockAlerts: Alert[] = [
   {
     id: '1',
-    title: 'Tax filing deadline approaching',
-    description: 'Your VAT return is due in 5 days. Don\'t forget to submit it on time to avoid penalties.',
+    title: 'Deadline för skattedeklaration närmar sig',
+    description: 'Din momsdeklaration ska lämnas in om 5 dagar. Glöm inte att skicka in den i tid för att undvika förseningsavgifter.',
     date: new Date(2025, 4, 25),
     type: 'warning',
     isRead: false
   },
   {
     id: '2',
-    title: 'Business license expires soon',
-    description: 'Your business license will expire next month. Start the renewal process now.',
+    title: 'Verksamhetstillstånd löper snart ut',
+    description: 'Ditt verksamhetstillstånd går ut nästa månad. Starta förnyelseprocessen nu.',
     date: new Date(2025, 4, 20),
     type: 'info',
     isRead: false
   },
   {
     id: '3',
-    title: 'Payroll taxes submitted successfully',
-    description: 'Your monthly payroll tax submission was processed successfully.',
+    title: 'Arbetsgivaravgifter inlämnade',
+    description: 'Din månatliga inlämning av arbetsgivaravgifter har behandlats framgångsrikt.',
     date: new Date(2025, 4, 15),
     type: 'success',
     isRead: true
   },
   {
     id: '4',
-    title: 'Insurance renewal overdue',
-    description: 'Your business liability insurance has expired. Please renew as soon as possible to ensure coverage.',
+    title: 'Försäkringsförnyelse förfallen',
+    description: 'Din företagsförsäkring har gått ut. Förnya så snart som möjligt för att säkerställa täckning.',
     date: new Date(2025, 4, 10),
     type: 'warning',
     isRead: true
@@ -93,10 +93,10 @@ const AlertsPage = () => {
 
   return (
     <div className="flex flex-col min-h-screen pb-16">
-      <Navbar title="Alerts" />
+      <Navbar title="Aviseringar" />
       
       <main className="flex-1 px-4 pt-5">
-        <h2 className="text-xl font-bold mb-5">Notifications</h2>
+        <h2 className="text-xl font-bold mb-5">Aviseringar</h2>
         
         {alerts.length > 0 ? (
           <div className="space-y-4">
@@ -124,7 +124,7 @@ const AlertsPage = () => {
                       {alert.description}
                     </p>
                     <div className="text-xs text-gray-500 mt-2">
-                      {alert.date.toLocaleDateString()}
+                      {alert.date.toLocaleDateString('sv-SE')}
                     </div>
                   </div>
                   {!alert.isRead && (
@@ -139,9 +139,9 @@ const AlertsPage = () => {
             <div className="mx-auto w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-4">
               <Bell className="h-8 w-8 text-gray-400" />
             </div>
-            <h3 className="text-lg font-medium text-gray-900">No alerts</h3>
+            <h3 className="text-lg font-medium text-gray-900">Inga aviseringar</h3>
             <p className="text-gray-500 mt-1">
-              When you have new notifications, they will appear here
+              När du får nya aviseringar kommer de att visas här
             </p>
           </div>
         )}

@@ -17,18 +17,18 @@ const SettingsPage = () => {
 
   return (
     <div className="flex flex-col min-h-screen pb-16">
-      <Navbar title="Settings" />
+      <Navbar title="Inställningar" />
       
       <main className="flex-1 px-4 pt-5">
         <div className="bg-white rounded-lg shadow mb-6">
           <div className="p-4 border-b">
-            <h2 className="text-lg font-medium">Notification Settings</h2>
+            <h2 className="text-lg font-medium">Aviseringsinställningar</h2>
           </div>
           
           <div className="p-4 flex items-center justify-between">
             <div className="flex items-center">
               <Bell className="h-5 w-5 text-gray-500 mr-3" />
-              <span>Push Notifications</span>
+              <span>Push-notiser</span>
             </div>
             <Switch
               checked={notificationsEnabled}
@@ -39,7 +39,7 @@ const SettingsPage = () => {
           <div className="p-4 border-t">
             <div className="flex items-center mb-4">
               <Clock className="h-5 w-5 text-gray-500 mr-3" />
-              <span>Default Reminder Time</span>
+              <span>Standard påminnelsetid</span>
             </div>
             
             <div className="grid grid-cols-3 gap-2">
@@ -53,7 +53,7 @@ const SettingsPage = () => {
                   }`}
                   onClick={() => handleReminderChange(days)}
                 >
-                  {days} days
+                  {days} dagar
                 </button>
               ))}
             </div>
@@ -62,9 +62,9 @@ const SettingsPage = () => {
           <div className="p-4 flex items-center justify-between border-t">
             <div className="flex items-center">
               <Calendar className="h-5 w-5 text-gray-500 mr-3" />
-              <span>First day of week</span>
+              <span>Första dag i veckan</span>
             </div>
-            <div className="text-gray-700">Monday</div>
+            <div className="text-gray-700">Måndag</div>
           </div>
           
           <div className="p-4 flex items-center justify-between border-t">
@@ -74,7 +74,7 @@ const SettingsPage = () => {
               ) : (
                 <Sun className="h-5 w-5 text-gray-500 mr-3" />
               )}
-              <span>Dark Mode</span>
+              <span>Mörkt läge</span>
             </div>
             <Switch
               checked={darkMode}
@@ -87,13 +87,13 @@ const SettingsPage = () => {
           <div className="p-4 flex items-center justify-between">
             <div className="flex items-center">
               <User className="h-5 w-5 text-gray-500 mr-3" />
-              <span>Account Settings</span>
+              <span>Kontoinställningar</span>
             </div>
             <ChevronRight className="h-5 w-5 text-gray-400" />
           </div>
           
           <div className="px-4 py-3 border-t text-center text-sm text-gray-500">
-            <p>App Version 1.0.0</p>
+            <p>App version 1.0.0</p>
           </div>
         </div>
       </main>

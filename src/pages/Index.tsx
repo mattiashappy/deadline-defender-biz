@@ -15,58 +15,58 @@ import { toast } from 'sonner';
 const mockTasks: Task[] = [
   {
     id: '1',
-    title: 'Submit VAT Return',
-    description: 'File quarterly VAT return for Q1.',
-    dueDate: new Date(2025, 5, 18), // June 18, 2025
-    category: 'Taxes',
+    title: 'Lämna in momsdeklaration',
+    description: 'Lämna in kvartalsvis momsdeklaration för Q1.',
+    dueDate: new Date(2025, 5, 18), // Juni 18, 2025
+    category: 'Skatter',
     isCompleted: false,
     priority: 'high'
   },
   {
     id: '2',
-    title: 'Pay Employee Taxes',
-    description: 'Process monthly employee tax withholding.',
-    dueDate: new Date(2025, 4, 30), // May 30, 2025
-    category: 'Payroll',
+    title: 'Betala arbetsgivaravgifter',
+    description: 'Hantera månatliga arbetsgivaravgifter.',
+    dueDate: new Date(2025, 4, 30), // Maj 30, 2025
+    category: 'Lön',
     isCompleted: false,
     priority: 'medium'
   },
   {
     id: '3',
-    title: 'Renew Business License',
-    description: 'Annual business license renewal due.',
-    dueDate: new Date(2025, 6, 15), // July 15, 2025
-    category: 'Licenses',
+    title: 'Förnya verksamhetstillstånd',
+    description: 'Årlig förnyelse av verksamhetstillstånd.',
+    dueDate: new Date(2025, 6, 15), // Juli 15, 2025
+    category: 'Tillstånd',
     isCompleted: false,
     priority: 'medium'
   },
   {
     id: '4',
-    title: 'Quarterly Financial Report',
-    description: 'Prepare Q2 financial statements.',
-    dueDate: new Date(2025, 6, 31), // July 31, 2025
-    category: 'Reporting',
+    title: 'Kvartalsrapport',
+    description: 'Förbered Q2 finansiella rapporter.',
+    dueDate: new Date(2025, 6, 31), // Juli 31, 2025
+    category: 'Rapportering',
     isCompleted: true,
     priority: 'low'
   },
   {
     id: '5',
-    title: 'Insurance Renewal',
-    description: 'Renew business liability insurance.',
-    dueDate: new Date(2025, 5, 10), // June 10, 2025
-    category: 'Insurance',
+    title: 'Förnya försäkring',
+    description: 'Förnya företagets ansvarsförsäkring.',
+    dueDate: new Date(2025, 5, 10), // Juni 10, 2025
+    category: 'Försäkring',
     isCompleted: false,
     priority: 'high'
   }
 ];
 
 const categories = [
-  { id: 'all', name: 'All', count: 5 },
-  { id: 'taxes', name: 'Taxes', count: 1 },
-  { id: 'payroll', name: 'Payroll', count: 1 },
-  { id: 'licenses', name: 'Licenses', count: 1 },
-  { id: 'reporting', name: 'Reporting', count: 1 },
-  { id: 'insurance', name: 'Insurance', count: 1 }
+  { id: 'all', name: 'Alla', count: 5 },
+  { id: 'taxes', name: 'Skatter', count: 1 },
+  { id: 'payroll', name: 'Lön', count: 1 },
+  { id: 'licenses', name: 'Tillstånd', count: 1 },
+  { id: 'reporting', name: 'Rapportering', count: 1 },
+  { id: 'insurance', name: 'Försäkring', count: 1 }
 ];
 
 const Index = () => {
@@ -74,7 +74,7 @@ const Index = () => {
   const [activeFilter, setActiveFilter] = useState('all');
   const [activeCategory, setActiveCategory] = useState('all');
   const [selectedTask, setSelectedTask] = useState<Task | null>(null);
-  const [activePath, setActivePath] = useState('/');
+  const [activePath, setActivePath] = useState('/app');
   
   // Filter tasks based on active filter and category
   const filteredTasks = tasks.filter(task => {
@@ -109,8 +109,8 @@ const Index = () => {
     if (taskToUpdate) {
       toast(
         taskToUpdate.isCompleted 
-          ? "Task marked as incomplete" 
-          : "Task marked as complete", 
+          ? "Uppgift markerad som ej klar" 
+          : "Uppgift markerad som klar", 
         {
           description: taskToUpdate.title,
         }
@@ -128,24 +128,24 @@ const Index = () => {
     const overdueTasks = tasks.filter(task => !task.isCompleted && task.dueDate < new Date());
     
     if (overdueTasks.length > 0) {
-      toast("You have overdue tasks", {
-        description: `${overdueTasks.length} tasks need your attention`,
+      toast("Du har försenade uppgifter", {
+        description: `${overdueTasks.length} uppgifter behöver din uppmärksamhet`,
         action: {
-          label: "View",
+          label: "Visa",
           onClick: () => setActiveFilter('overdue')
         }
       });
     } else {
-      toast("No overdue tasks", {
-        description: "You're all caught up!"
+      toast("Inga försenade uppgifter", {
+        description: "Du är helt i fas!"
       });
     }
   };
   
   // Mock function for adding a new task
   const handleAddTask = () => {
-    toast("Coming soon!", {
-      description: "Task creation will be available in the next update",
+    toast("Kommer snart!", {
+      description: "Funktionen att skapa uppgifter kommer i nästa uppdatering",
     });
   };
   
@@ -162,14 +162,14 @@ const Index = () => {
         <TaskStats tasks={tasks} />
         
         <div className="flex justify-between items-center mb-4">
-          <h2 className="text-xl font-bold">Tasks</h2>
+          <h2 className="text-xl font-bold">Uppgifter</h2>
           <Button 
             size="sm" 
             className="bg-appGreen hover:bg-appGreen-light"
             onClick={handleAddTask}
           >
             <Plus size={16} className="mr-1" />
-            Add Task
+            Lägg till
           </Button>
         </div>
         
@@ -193,8 +193,8 @@ const Index = () => {
             ))
           ) : (
             <div className="text-center py-8 text-gray-500">
-              <p>No tasks found</p>
-              <p className="text-sm mt-1">Adjust your filters or add a new task</p>
+              <p>Inga uppgifter hittades</p>
+              <p className="text-sm mt-1">Justera dina filter eller lägg till en ny uppgift</p>
             </div>
           )}
         </div>

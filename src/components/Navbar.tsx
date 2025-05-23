@@ -10,7 +10,7 @@ interface NavbarProps {
 }
 
 const Navbar = ({ 
-  title = "Business Deadline Tracker", 
+  title = "Bättrekoll.se", 
   hasNotifications = false,
   onNotificationClick
 }: NavbarProps) => {

@@ -6,6 +6,7 @@ import { Calendar as CalendarIcon } from 'lucide-react';
 import { Task } from '@/components/TaskCard';
 import { Calendar } from '@/components/ui/calendar';
 import { format } from 'date-fns';
+import { sv } from 'date-fns/locale';
 
 interface CalendarPageProps {
   tasks?: Task[];
@@ -41,7 +42,7 @@ const CalendarPage = ({ tasks = [] }: CalendarPageProps) => {
 
   return (
     <div className="flex flex-col min-h-screen pb-16">
-      <Navbar title="Calendar" />
+      <Navbar title="Kalender" />
       
       <main className="flex-1 px-4 pt-5">
         <div className="bg-white rounded-lg shadow p-4 mb-6">
@@ -60,13 +61,14 @@ const CalendarPage = ({ tasks = [] }: CalendarPageProps) => {
                 color: '#004d33' 
               }
             }}
+            locale={sv}
           />
         </div>
         
         {date && (
           <div>
             <h2 className="text-lg font-medium mb-3">
-              Tasks for {format(date, 'PPP')}
+              Uppgifter för {format(date, 'PPP', { locale: sv })}
             </h2>
             
             {tasksForSelectedDate.length > 0 ? (
@@ -86,17 +88,17 @@ const CalendarPage = ({ tasks = [] }: CalendarPageProps) => {
                           <p className="text-gray-600 text-sm mt-1">{task.description}</p>
                         )}
                         <div className="text-xs text-gray-500 mt-1">
-                          Category: {task.category}
+                          Kategori: {task.category}
                         </div>
                       </div>
                       <div className="ml-auto">
                         {task.isCompleted ? (
                           <span className="text-xs bg-green-100 text-green-800 py-1 px-2 rounded-full">
-                            Completed
+                            Klar
                           </span>
                         ) : (
                           <span className="text-xs bg-amber-100 text-amber-800 py-1 px-2 rounded-full">
-                            Pending
+                            Pågående
                           </span>
                         )}
                       </div>
@@ -106,7 +108,7 @@ const CalendarPage = ({ tasks = [] }: CalendarPageProps) => {
               </div>
             ) : (
               <div className="text-center py-8 bg-gray-50 rounded-lg border border-gray-200">
-                <p className="text-gray-500">No tasks for this date</p>
+                <p className="text-gray-500">Inga uppgifter för detta datum</p>
               </div>
             )}
           </div>

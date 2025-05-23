@@ -3,6 +3,7 @@ import React from 'react';
 import { Calendar, Clock, AlertCircle, FileText, X } from 'lucide-react';
 import { Task } from './TaskCard';
 import { format } from 'date-fns';
+import { sv } from 'date-fns/locale';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
@@ -40,19 +41,19 @@ const TaskDetail = ({ task, onClose, onComplete }: TaskDetailProps) => {
             <div className={cn("flex items-center text-sm mb-2", deadlineClassName)}>
               <Calendar className="h-4 w-4 mr-2" />
               <span>
-                {daysRemaining === 0 ? 'Due today' : 
-                 daysRemaining < 0 ? `Overdue by ${Math.abs(daysRemaining)} days` : 
-                 `Due in ${daysRemaining} days`}
+                {daysRemaining === 0 ? 'Förfaller idag' : 
+                 daysRemaining < 0 ? `Försenad med ${Math.abs(daysRemaining)} dagar` : 
+                 `Förfaller om ${daysRemaining} dagar`}
               </span>
             </div>
             <div className="flex items-center text-sm text-gray-600">
               <Clock className="h-4 w-4 mr-2" />
-              <span>{format(task.dueDate, 'PPP')}</span>
+              <span>{format(task.dueDate, 'PPP', { locale: sv })}</span>
             </div>
           </div>
           
           <div className="mb-6">
-            <div className="text-sm font-medium text-gray-500 mb-1">Category</div>
+            <div className="text-sm font-medium text-gray-500 mb-1">Kategori</div>
             <div className="bg-gray-100 inline-block px-3 py-1 rounded-full text-sm">
               {task.category}
             </div>
@@ -60,7 +61,7 @@ const TaskDetail = ({ task, onClose, onComplete }: TaskDetailProps) => {
           
           {task.description && (
             <div className="mb-6">
-              <div className="text-sm font-medium text-gray-500 mb-1">Description</div>
+              <div className="text-sm font-medium text-gray-500 mb-1">Beskrivning</div>
               <div className="text-gray-700">
                 {task.description}
               </div>
@@ -78,7 +79,7 @@ const TaskDetail = ({ task, onClose, onComplete }: TaskDetailProps) => {
                 onClose();
               }}
             >
-              {!task.isCompleted ? 'Mark as Complete' : 'Mark as Incomplete'}
+              {!task.isCompleted ? 'Markera som klar' : 'Markera som ej klar'}
             </Button>
           </div>
         </div>
