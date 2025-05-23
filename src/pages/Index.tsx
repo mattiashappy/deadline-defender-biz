@@ -73,28 +73,19 @@ const categories = [
 
 const Index = () => {
   const [tasks, setTasks] = useState<Task[]>(mockTasks);
-  const [activeFilter, setActiveFilter] = useState('all');
   const [activeCategory, setActiveCategory] = useState('all');
   const [selectedTask, setSelectedTask] = useState<Task | null>(null);
   const [activePath, setActivePath] = useState('/app');
   
-  // Filtrera uppgifter baserat på aktiva filter och kategorier
+  // Filtrera uppgifter baserat på aktiva kategorier
   const filteredTasks = tasks.filter(task => {
-    // Filtrera efter kategori först
+    // Filtrera efter kategori
     if (activeCategory !== 'all' && 
         task.category.toLowerCase() !== activeCategory) {
       return false;
     }
     
-    // Applicera sedan det aktiva filtret
-    switch (activeFilter) {
-      case 'upcoming':
-        return !task.isCompleted && task.dueDate >= new Date();
-      case 'overdue':
-        return !task.isCompleted && task.dueDate < new Date();
-      default:
-        return true;
-    }
+    return true;
   });
   
   // Beräkna antal försenade uppgifter
@@ -205,10 +196,7 @@ const Index = () => {
           taskCount={filteredTasks.length}
         />
         
-        <TaskFilter 
-          activeFilter={activeFilter} 
-          onFilterChange={setActiveFilter} 
-        />
+        <TaskFilter />
         
         <CategorySelector 
           categories={categories} 
