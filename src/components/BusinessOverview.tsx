@@ -1,25 +1,62 @@
 
 import React from 'react';
+import { CreditCard, Calendar, Bell, AlertCircle } from 'lucide-react';
 
 interface BusinessOverviewProps {
   accountBalance: number;
   nextPaymentDate: string;
+  hasUpcomingPayments?: boolean;
 }
 
-const BusinessOverview = ({ accountBalance, nextPaymentDate }: BusinessOverviewProps) => {
+const BusinessOverview = ({ 
+  accountBalance, 
+  nextPaymentDate,
+  hasUpcomingPayments = false 
+}: BusinessOverviewProps) => {
+  const isNegativeBalance = accountBalance < 0;
+  
   return (
-    <div className="bg-white p-4 rounded-lg shadow mb-6">
-      <h2 className="text-lg font-medium mb-1">Företagsöversikt</h2>
-      <p className="text-sm text-gray-600 mb-3">
-        Skattekonto: <span className="font-medium">{accountBalance.toLocaleString('sv-SE')} kr</span>
-      </p>
-      <div className="flex space-x-1">
-        <div className="bg-green-100 text-green-800 text-sm py-1 px-2 rounded">
-          <span>Nästa betalning: {nextPaymentDate}</span>
+    <div className="bg-white p-5 rounded-lg shadow mb-6">
+      <h2 className="text-lg font-medium mb-2">Företagsöversikt</h2>
+      
+      <div className="flex justify-between items-start mb-4">
+        <div className="space-y-1">
+          <p className="text-sm text-gray-600">Skattekonto</p>
+          <p className={cn(
+            "text-xl font-medium",
+            isNegativeBalance ? "text-red-600" : "text-gray-900"
+          )}>
+            {accountBalance.toLocaleString('sv-SE')} kr
+          </p>
+        </div>
+        
+        <div className="bg-gray-100 p-2 rounded-lg">
+          <CreditCard className="h-5 w-5 text-gray-500" />
+        </div>
+      </div>
+      
+      <div className="border-t pt-3 mt-2">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center text-sm">
+            <Calendar className="h-4 w-4 mr-2 text-gray-500" />
+            <span className="text-gray-700">Nästa betalning: {nextPaymentDate}</span>
+          </div>
+          
+          {hasUpcomingPayments && (
+            <div className="bg-amber-100 text-amber-800 text-xs py-1 px-2 rounded flex items-center">
+              <AlertCircle className="h-3 w-3 mr-1" />
+              <span>Kommande betalning</span>
+            </div>
+          )}
         </div>
       </div>
     </div>
   );
+};
+
+// Helper för className concatenation
+const cn = (...classes: (string | undefined | boolean)[]) => {
+  return classes.filter(Boolean).join(' ');
 };
 
 export default BusinessOverview;

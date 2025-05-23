@@ -97,6 +97,19 @@ const Index = () => {
     }
   });
   
+  // Beräkna antal försenade uppgifter
+  const overdueTasks = tasks.filter(task => !task.isCompleted && task.dueDate < new Date());
+  const hasOverdueTasks = overdueTasks.length > 0;
+  
+  // Beräkna kommande betalningar
+  const upcomingPayments = tasks.filter(task => 
+    !task.isCompleted && 
+    task.dueDate >= new Date() && 
+    task.amount && 
+    task.amount > 0
+  );
+  const hasUpcomingPayments = upcomingPayments.length > 0;
+  
   // Hantera uppgiftskomplettering
   const handleTaskComplete = (id: string) => {
     setTasks(prevTasks => 
@@ -151,16 +164,28 @@ const Index = () => {
       action: {
         label: "Lägg till",
         onClick: () => {
+          // Lägg till en ny uppgift för banköverföring
+          const newTask: Task = {
+            id: `task-${tasks.length + 1}`,
+            title: "Betala in till skattekontot",
+            description: "Inbetalning till skattekontot för att undvika underskott.",
+            dueDate: new Date(2025, 4, 25), // 25 maj, 2025
+            category: "Skatter",
+            isCompleted: false,
+            priority: "high",
+            amount: 8753
+          };
+          
+          setTasks([...tasks, newTask]);
+          
           toast.success("Påminnelse tillagd", {
-            description: "En påminnelse har lagts till i din kalender."
+            description: "En påminnelse har lagts till i uppgiftslistan."
           });
         }
       }
     });
   };
   
-  const hasOverdueTasks = tasks.some(task => !task.isCompleted && task.dueDate < new Date());
-
   return (
     <div className="flex flex-col min-h-screen pb-16">
       <Navbar 
@@ -171,12 +196,19 @@ const Index = () => {
       <main className="flex-1 px-4 pt-5">
         <BusinessOverview 
           accountBalance={3200} 
-          nextPaymentDate="26 maj" 
+          nextPaymentDate="26 maj"
+          hasUpcomingPayments={hasUpcomingPayments}
         />
         
-        <TaskListHeader onAddTask={handleAddTask} />
+        <TaskListHeader 
+          onAddTask={handleAddTask}
+          taskCount={filteredTasks.length}
+        />
         
-        <TaskFilter activeFilter={activeFilter} onFilterChange={setActiveFilter} />
+        <TaskFilter 
+          activeFilter={activeFilter} 
+          onFilterChange={setActiveFilter} 
+        />
         
         <CategorySelector 
           categories={categories} 
