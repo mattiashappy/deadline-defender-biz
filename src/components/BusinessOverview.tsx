@@ -1,6 +1,7 @@
 
 import React from 'react';
-import { CreditCard, Calendar, Bell, AlertCircle } from 'lucide-react';
+import { CreditCard, Calendar, Bell, AlertCircle, Info } from 'lucide-react';
+import { HoverCard, HoverCardTrigger, HoverCardContent } from '@/components/ui/hover-card';
 
 interface BusinessOverviewProps {
   accountBalance: number;
@@ -28,6 +29,11 @@ const BusinessOverview = ({
           )}>
             {accountBalance.toLocaleString('sv-SE')} kr
           </p>
+          
+          <div className="flex items-center text-sm text-amber-700 mt-1">
+            <AlertCircle className="h-4 w-4 mr-1 flex-shrink-0" />
+            <p className="text-xs">Du har haft en skuld i ditt skattekonto och får en ränta på 1 875 kr som måste betalas in.</p>
+          </div>
         </div>
         
         <div className="bg-gray-100 p-2 rounded-lg">

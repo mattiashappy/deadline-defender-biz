@@ -14,6 +14,7 @@ export interface Task {
   isCompleted: boolean;
   priority: 'high' | 'medium' | 'low';
   amount?: number; // Belopp att betala
+  penaltyWarning?: string; // Ny egenskap för straffavgiftsvarning
 }
 
 interface TaskCardProps {
@@ -79,6 +80,13 @@ const TaskCard = ({ task, onComplete, onClick }: TaskCardProps) => {
               </div>
             )}
           </div>
+          
+          {task.penaltyWarning && (
+            <div className="flex items-start mt-2">
+              <AlertCircle className="h-4 w-4 text-amber-500 mr-1 mt-0.5 flex-shrink-0" />
+              <p className="text-xs text-amber-700">{task.penaltyWarning}</p>
+            </div>
+          )}
         </div>
         
         <div className="ml-4" onClick={handleCheckboxClick}>

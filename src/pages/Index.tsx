@@ -20,7 +20,8 @@ const mockTasks: Task[] = [
     category: 'Skatter',
     isCompleted: false,
     priority: 'high',
-    amount: 8753
+    amount: 8753,
+    penaltyWarning: 'Om detta inte betalas in i tid riskerar du böter på 1250 kr'
   },
   {
     id: '2',
@@ -186,7 +187,7 @@ const Index = () => {
       
       <main className="flex-1 px-4 pt-5">
         <BusinessOverview 
-          accountBalance={3200} 
+          accountBalance={-3500} 
           nextPaymentDate="26 maj"
           hasUpcomingPayments={hasUpcomingPayments}
         />
