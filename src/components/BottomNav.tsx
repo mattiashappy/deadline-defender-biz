@@ -1,7 +1,6 @@
-
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Calendar, Bell, Settings } from 'lucide-react';
+import { Home, Calendar, Bell, Settings } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface BottomNavProps {
@@ -20,6 +19,20 @@ const BottomNav = ({ activePath, onNavChange }: BottomNavProps) => {
     <nav className="fixed bottom-0 left-0 w-full bg-white border-t border-gray-200 py-2 px-4 z-50">
       <ul className="flex justify-around items-center">
         <li>
+          <Link to="/app" className="flex flex-col items-center">
+            <button
+              className={cn(
+                "p-2 rounded-full hover:bg-gray-100",
+                isPathActive('/app') ? 'text-primary' : 'text-gray-500'
+              )}
+              onClick={() => onNavChange('/app')}
+            >
+              <Home size={20} />
+            </button>
+            <span className="text-xs">Home</span>
+          </Link>
+        </li>
+        <li>
           <Link to="/calendar" className="flex flex-col items-center">
             <button
               className={cn(
@@ -30,7 +43,7 @@ const BottomNav = ({ activePath, onNavChange }: BottomNavProps) => {
             >
               <Calendar size={20} />
             </button>
-            <span className="text-xs">Kalender</span>
+            <span className="text-xs">Calendar</span>
           </Link>
         </li>
         <li>
@@ -44,7 +57,7 @@ const BottomNav = ({ activePath, onNavChange }: BottomNavProps) => {
             >
               <Bell size={20} />
             </button>
-            <span className="text-xs">Påminnelser</span>
+            <span className="text-xs">Alerts</span>
           </Link>
         </li>
         <li>
@@ -58,7 +71,7 @@ const BottomNav = ({ activePath, onNavChange }: BottomNavProps) => {
             >
               <Settings size={20} />
             </button>
-            <span className="text-xs">Inställningar</span>
+            <span className="text-xs">Settings</span>
           </Link>
         </li>
       </ul>
