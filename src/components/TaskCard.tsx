@@ -13,6 +13,7 @@ export interface Task {
   category: string;
   isCompleted: boolean;
   priority: 'high' | 'medium' | 'low';
+  amount?: number; // Belopp att betala
 }
 
 interface TaskCardProps {
@@ -60,6 +61,11 @@ const TaskCard = ({ task, onComplete, onClick }: TaskCardProps) => {
              `Förfaller om ${formatDistanceToNow(task.dueDate, { addSuffix: false, locale: sv })}`}
           </span>
         </div>
+        {task.amount && (
+          <div className="text-sm mt-1 font-medium text-gray-700">
+            Belopp: {task.amount.toLocaleString('sv-SE')} kr
+          </div>
+        )}
       </div>
       <div className="ml-4">
         <div className="relative w-6 h-6">

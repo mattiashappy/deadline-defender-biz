@@ -5,13 +5,12 @@ import TaskFilter from '@/components/TaskFilter';
 import CategorySelector from '@/components/CategorySelector';
 import TaskCard, { Task } from '@/components/TaskCard';
 import TaskDetail from '@/components/TaskDetail';
-import TaskStats from '@/components/TaskStats';
 import BottomNav from '@/components/BottomNav';
 import { Button } from '@/components/ui/button';
 import { Plus } from 'lucide-react';
 import { toast } from 'sonner';
 
-// Mock data for our initial state
+// Mockdata för vårt första tillstånd
 const mockTasks: Task[] = [
   {
     id: '1',
@@ -20,7 +19,8 @@ const mockTasks: Task[] = [
     dueDate: new Date(2025, 5, 18), // Juni 18, 2025
     category: 'Skatter',
     isCompleted: false,
-    priority: 'high'
+    priority: 'high',
+    amount: 8753
   },
   {
     id: '2',
@@ -29,7 +29,8 @@ const mockTasks: Task[] = [
     dueDate: new Date(2025, 4, 30), // Maj 30, 2025
     category: 'Lön',
     isCompleted: false,
-    priority: 'medium'
+    priority: 'medium',
+    amount: 6420
   },
   {
     id: '3',
@@ -56,7 +57,8 @@ const mockTasks: Task[] = [
     dueDate: new Date(2025, 5, 10), // Juni 10, 2025
     category: 'Försäkring',
     isCompleted: false,
-    priority: 'high'
+    priority: 'high',
+    amount: 4500
   }
 ];
 
@@ -76,15 +78,15 @@ const Index = () => {
   const [selectedTask, setSelectedTask] = useState<Task | null>(null);
   const [activePath, setActivePath] = useState('/app');
   
-  // Filter tasks based on active filter and category
+  // Filtrera uppgifter baserat på aktiva filter och kategorier
   const filteredTasks = tasks.filter(task => {
-    // Filter by category first
+    // Filtrera efter kategori först
     if (activeCategory !== 'all' && 
         task.category.toLowerCase() !== activeCategory) {
       return false;
     }
     
-    // Then apply the active filter
+    // Applicera sedan det aktiva filtret
     switch (activeFilter) {
       case 'upcoming':
         return !task.isCompleted && task.dueDate >= new Date();
@@ -95,7 +97,7 @@ const Index = () => {
     }
   });
   
-  // Handle task completion toggle
+  // Hantera uppgiftskomplettering
   const handleTaskComplete = (id: string) => {
     setTasks(prevTasks => 
       prevTasks.map(task => 
@@ -118,12 +120,12 @@ const Index = () => {
     }
   };
   
-  // Handle task click
+  // Hantera klick på uppgift
   const handleTaskClick = (task: Task) => {
     setSelectedTask(task);
   };
   
-  // Show notification toast
+  // Visa notifikationstoast
   const handleNotificationClick = () => {
     const overdueTasks = tasks.filter(task => !task.isCompleted && task.dueDate < new Date());
     
@@ -142,10 +144,18 @@ const Index = () => {
     }
   };
   
-  // Mock function for adding a new task
+  // Mock-funktion för att lägga till en ny uppgift
   const handleAddTask = () => {
-    toast("Kommer snart!", {
-      description: "Funktionen att skapa uppgifter kommer i nästa uppdatering",
+    toast("Skattekonto-avstämning", {
+      description: "Baserat på skattekontots saldo kan du behöva betala 8 753 kr senast den 26:e. Vill du lägga till en banköverföringspåminnelse?",
+      action: {
+        label: "Lägg till",
+        onClick: () => {
+          toast.success("Påminnelse tillagd", {
+            description: "En påminnelse har lagts till i din kalender."
+          });
+        }
+      }
     });
   };
   
@@ -159,7 +169,15 @@ const Index = () => {
       />
       
       <main className="flex-1 px-4 pt-5">
-        <TaskStats tasks={tasks} />
+        <div className="bg-white p-4 rounded-lg shadow mb-6">
+          <h2 className="text-lg font-medium mb-1">Företagsöversikt</h2>
+          <p className="text-sm text-gray-600 mb-3">Skattekonto: <span className="font-medium">3,200 kr</span></p>
+          <div className="flex space-x-1">
+            <div className="bg-green-100 text-green-800 text-sm py-1 px-2 rounded">
+              <span>Nästa betalning: 26 maj</span>
+            </div>
+          </div>
+        </div>
         
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-xl font-bold">Uppgifter</h2>
