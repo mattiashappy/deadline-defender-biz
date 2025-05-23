@@ -1,13 +1,13 @@
-
 import React, { useState } from 'react';
 import Navbar from '@/components/Navbar';
 import TaskFilter from '@/components/TaskFilter';
 import CategorySelector from '@/components/CategorySelector';
-import TaskCard, { Task } from '@/components/TaskCard';
+import { Task } from '@/components/TaskCard';
 import TaskDetail from '@/components/TaskDetail';
 import BottomNav from '@/components/BottomNav';
-import { Button } from '@/components/ui/button';
-import { Plus } from 'lucide-react';
+import BusinessOverview from '@/components/BusinessOverview';
+import TaskListHeader from '@/components/TaskListHeader';
+import TaskList from '@/components/TaskList';
 import { toast } from 'sonner';
 
 // Mockdata för vårt första tillstånd
@@ -169,27 +169,12 @@ const Index = () => {
       />
       
       <main className="flex-1 px-4 pt-5">
-        <div className="bg-white p-4 rounded-lg shadow mb-6">
-          <h2 className="text-lg font-medium mb-1">Företagsöversikt</h2>
-          <p className="text-sm text-gray-600 mb-3">Skattekonto: <span className="font-medium">3,200 kr</span></p>
-          <div className="flex space-x-1">
-            <div className="bg-green-100 text-green-800 text-sm py-1 px-2 rounded">
-              <span>Nästa betalning: 26 maj</span>
-            </div>
-          </div>
-        </div>
+        <BusinessOverview 
+          accountBalance={3200} 
+          nextPaymentDate="26 maj" 
+        />
         
-        <div className="flex justify-between items-center mb-4">
-          <h2 className="text-xl font-bold">Uppgifter</h2>
-          <Button 
-            size="sm" 
-            className="bg-appGreen hover:bg-appGreen-light"
-            onClick={handleAddTask}
-          >
-            <Plus size={16} className="mr-1" />
-            Lägg till
-          </Button>
-        </div>
+        <TaskListHeader onAddTask={handleAddTask} />
         
         <TaskFilter activeFilter={activeFilter} onFilterChange={setActiveFilter} />
         
@@ -199,23 +184,11 @@ const Index = () => {
           onCategoryChange={setActiveCategory} 
         />
         
-        <div className="mt-5 space-y-4">
-          {filteredTasks.length > 0 ? (
-            filteredTasks.map(task => (
-              <TaskCard 
-                key={task.id} 
-                task={task} 
-                onComplete={handleTaskComplete}
-                onClick={handleTaskClick}
-              />
-            ))
-          ) : (
-            <div className="text-center py-8 text-gray-500">
-              <p>Inga uppgifter hittades</p>
-              <p className="text-sm mt-1">Justera dina filter eller lägg till en ny uppgift</p>
-            </div>
-          )}
-        </div>
+        <TaskList 
+          tasks={filteredTasks}
+          onTaskComplete={handleTaskComplete}
+          onTaskClick={handleTaskClick}
+        />
       </main>
       
       <BottomNav activePath={activePath} onNavChange={setActivePath} />
