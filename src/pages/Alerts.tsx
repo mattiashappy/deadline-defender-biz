@@ -1,4 +1,3 @@
-
 import React, { useState, useMemo } from 'react';
 import Navbar from '@/components/Navbar';
 import BottomNav from '@/components/BottomNav';
@@ -8,6 +7,8 @@ import { toast } from 'sonner';
 import CreateReminderDialog from '@/components/CreateReminderDialog';
 import ReminderCard from '@/components/ReminderCard';
 import ReminderFilters from '@/components/ReminderFilters';
+import ReminderCalendar from '@/components/ReminderCalendar';
+import EditReminderDialog from '@/components/EditReminderDialog';
 import { Reminder, CreateReminderData, ReminderFilter, ViewMode } from '@/types/reminder';
 
 // Mock reminders data
@@ -55,6 +56,7 @@ const AlertsPage = () => {
   const [reminderFilter, setReminderFilter] = useState<ReminderFilter>({});
   const [viewMode, setViewMode] = useState<ViewMode>('list');
   const [selectedReminder, setSelectedReminder] = useState<Reminder | null>(null);
+  const [editingReminder, setEditingReminder] = useState<Reminder | null>(null);
   
   const handleReminderDaysChange = (days: number) => {
     setReminderDays(days);
@@ -131,9 +133,40 @@ const AlertsPage = () => {
     }
   };
 
+  // Handle reminder update
+  const handleReminderUpdate = (id: string, updates: Partial<Reminder>) => {
+    setReminders(prevReminders =>
+      prevReminders.map(reminder =>
+        reminder.id === id
+          ? { ...reminder, ...updates }
+          : reminder
+      )
+    );
+    
+    toast.success("Påminnelse uppdaterad", {
+      description: "Ändringarna har sparats."
+    });
+  };
+
+  // Handle reminder deletion
+  const handleReminderDelete = (id: string) => {
+    setReminders(prevReminders => 
+      prevReminders.filter(reminder => reminder.id !== id)
+    );
+    
+    toast.success("Påminnelse borttagen", {
+      description: "Påminnelsen har tagits bort."
+    });
+  };
+
+  // Handle reminder click for editing
+  const handleReminderClick = (reminder: Reminder) => {
+    setEditingReminder(reminder);
+  };
+
   return (
     <div className="flex flex-col min-h-screen pb-16">
-      <Navbar title="Aviseringar & Påminnelser" />
+      <Navbar title="Påminnelser" />
       
       <main className="flex-1 px-4 pt-5">
         {/* Alert Settings Panel */}
@@ -234,7 +267,7 @@ const AlertsPage = () => {
                 <ReminderCard
                   key={reminder.id}
                   reminder={reminder}
-                  onClick={setSelectedReminder}
+                  onClick={handleReminderClick}
                   onComplete={handleReminderComplete}
                 />
               ))}
@@ -254,42 +287,25 @@ const AlertsPage = () => {
           )}
           
           {viewMode === 'calendar' && (
-            <div className="text-center py-8 bg-gray-50 rounded-lg border border-gray-200">
-              <p className="text-gray-500">Kalendervy kommer snart...</p>
-            </div>
+            <ReminderCalendar
+              reminders={filteredReminders}
+              onReminderClick={handleReminderClick}
+            />
           )}
         </div>
       </main>
       
       <BottomNav activePath={activePath} onNavChange={setActivePath} />
       
-      {selectedReminder && (
-        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-lg p-6 max-w-md w-full max-h-[80vh] overflow-y-auto">
-            <h3 className="text-lg font-bold mb-2">{selectedReminder.title}</h3>
-            <p className="text-gray-600 mb-4">{selectedReminder.description}</p>
-            <div className="space-y-2 text-sm">
-              <p><strong>Kategori:</strong> {selectedReminder.category}</p>
-              <p><strong>Prioritet:</strong> {selectedReminder.priority}</p>
-              <p><strong>Förfaller:</strong> {selectedReminder.dueDate.toLocaleString('sv-SE')}</p>
-            </div>
-            <div className="flex gap-2 mt-4">
-              <button
-                onClick={() => handleReminderComplete(selectedReminder.id)}
-                className="flex-1 bg-green-600 text-white py-2 px-4 rounded hover:bg-green-700"
-              >
-                {selectedReminder.isCompleted ? 'Markera som ej klar' : 'Markera som klar'}
-              </button>
-              <button
-                onClick={() => setSelectedReminder(null)}
-                className="flex-1 bg-gray-500 text-white py-2 px-4 rounded hover:bg-gray-600"
-              >
-                Stäng
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Edit Reminder Dialog */}
+      <EditReminderDialog
+        reminder={editingReminder}
+        open={!!editingReminder}
+        onClose={() => setEditingReminder(null)}
+        onUpdate={handleReminderUpdate}
+        onDelete={handleReminderDelete}
+        categories={reminderCategories}
+      />
     </div>
   );
 };
