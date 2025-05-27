@@ -1,6 +1,5 @@
-
 import React from 'react';
-import { Search, Filter, Calendar, List, Timeline } from 'lucide-react';
+import { Search, Filter, Calendar, List, Clock } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
@@ -40,7 +39,7 @@ const ReminderFilters = ({
 
   const viewModeButtons = [
     { mode: 'list' as ViewMode, icon: List, label: 'Lista' },
-    { mode: 'timeline' as ViewMode, icon: Timeline, label: 'Tidslinje' },
+    { mode: 'timeline' as ViewMode, icon: Clock, label: 'Tidslinje' },
     { mode: 'calendar' as ViewMode, icon: Calendar, label: 'Kalender' }
   ];
 
