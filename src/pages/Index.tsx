@@ -10,6 +10,8 @@ import TaskList from '@/components/TaskList';
 import CreateReminderDialog from '@/components/CreateReminderDialog';
 import ReminderCard from '@/components/ReminderCard';
 import ReminderFilters from '@/components/ReminderFilters';
+import { Bell, Mail, Clock, Settings } from 'lucide-react';
+import { Switch } from '@/components/ui/switch';
 import { toast } from 'sonner';
 import { Reminder, CreateReminderData, ReminderFilter, ViewMode } from '@/types/reminder';
 
@@ -119,6 +121,12 @@ const Index = () => {
   const [reminderFilter, setReminderFilter] = useState<ReminderFilter>({});
   const [viewMode, setViewMode] = useState<ViewMode>('list');
   const [selectedReminder, setSelectedReminder] = useState<Reminder | null>(null);
+  
+  // Alert settings state
+  const [notificationsEnabled, setNotificationsEnabled] = useState(true);
+  const [emailNotificationsEnabled, setEmailNotificationsEnabled] = useState(false);
+  const [reminderDays, setReminderDays] = useState(7);
+  const [showAlertSettings, setShowAlertSettings] = useState(false);
   
   // Filtrera uppgifter baserat på aktiva kategorier
   const filteredTasks = tasks.filter(task => {
@@ -288,6 +296,13 @@ const Index = () => {
     }
   };
   
+  const handleReminderDaysChange = (days: number) => {
+    setReminderDays(days);
+    toast.success("Påminnelsetid uppdaterad", {
+      description: `Standard påminnelsetid är nu ${days} dagar före deadline.`
+    });
+  };
+  
   return (
     <div className="flex flex-col min-h-screen pb-16">
       <Navbar 
@@ -323,16 +338,82 @@ const Index = () => {
         <div className="mt-8">
           <div className="flex justify-between items-center mb-4">
             <div>
-              <h2 className="text-xl font-bold">Påminnelser</h2>
+              <h2 className="text-xl font-bold">Påminnelser & Aviseringar</h2>
               <p className="text-sm text-gray-500 mt-1">
                 {filteredReminders.length} {filteredReminders.length === 1 ? 'påminnelse' : 'påminnelser'}
               </p>
             </div>
-            <CreateReminderDialog 
-              onCreateReminder={handleCreateReminder}
-              categories={reminderCategories}
-            />
+            <div className="flex gap-2">
+              <button
+                onClick={() => setShowAlertSettings(!showAlertSettings)}
+                className="flex items-center gap-2 px-3 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors"
+              >
+                <Settings className="h-4 w-4" />
+                <span className="hidden sm:inline">Aviseringsinställningar</span>
+              </button>
+              <CreateReminderDialog 
+                onCreateReminder={handleCreateReminder}
+                categories={reminderCategories}
+              />
+            </div>
           </div>
+          
+          {/* Alert Settings Panel */}
+          {showAlertSettings && (
+            <div className="bg-white rounded-lg shadow mb-6 border border-gray-200">
+              <div className="p-4 border-b">
+                <h3 className="text-lg font-medium">Aviseringsinställningar</h3>
+                <p className="text-sm text-gray-600 mt-1">
+                  Anpassa hur du vill bli påmind om kommande företagshändelser.
+                </p>
+              </div>
+              
+              <div className="p-4 flex items-center justify-between">
+                <div className="flex items-center">
+                  <Bell className="h-5 w-5 text-gray-500 mr-3" />
+                  <span>Push-notiser</span>
+                </div>
+                <Switch
+                  checked={notificationsEnabled}
+                  onCheckedChange={setNotificationsEnabled}
+                />
+              </div>
+              
+              <div className="p-4 flex items-center justify-between border-t">
+                <div className="flex items-center">
+                  <Mail className="h-5 w-5 text-gray-500 mr-3" />
+                  <span>E-postnotiser</span>
+                </div>
+                <Switch
+                  checked={emailNotificationsEnabled}
+                  onCheckedChange={setEmailNotificationsEnabled}
+                />
+              </div>
+              
+              <div className="p-4 border-t">
+                <div className="flex items-center mb-4">
+                  <Clock className="h-5 w-5 text-gray-500 mr-3" />
+                  <span>Standard påminnelsetid</span>
+                </div>
+                
+                <div className="grid grid-cols-3 gap-2">
+                  {[3, 5, 7].map(days => (
+                    <button
+                      key={days}
+                      className={`py-2 px-3 text-sm border rounded-lg transition-colors ${
+                        reminderDays === days
+                          ? 'bg-primary text-white border-primary'
+                          : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50'
+                      }`}
+                      onClick={() => handleReminderDaysChange(days)}
+                    >
+                      {days} dagar
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
           
           <ReminderFilters
             filter={reminderFilter}
