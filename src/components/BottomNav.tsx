@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Home, Settings } from 'lucide-react';
+import { Home, Settings, Bell } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface BottomNavProps {
@@ -31,6 +31,20 @@ const BottomNav = ({ activePath, onNavChange }: BottomNavProps) => {
               <Home size={20} />
             </button>
             <span className="text-xs">Hem</span>
+          </Link>
+        </li>
+        <li>
+          <Link to="/alerts" className="flex flex-col items-center">
+            <button
+              className={cn(
+                "p-2 rounded-full hover:bg-gray-100",
+                isPathActive('/alerts') ? 'text-primary' : 'text-gray-500'
+              )}
+              onClick={() => onNavChange('/alerts')}
+            >
+              <Bell size={20} />
+            </button>
+            <span className="text-xs">Aviseringar</span>
           </Link>
         </li>
         <li>
