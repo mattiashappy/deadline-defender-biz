@@ -44,7 +44,7 @@ const BottomNav = ({ activePath, onNavChange }: BottomNavProps) => {
             >
               <Bell size={20} />
             </button>
-            <span className="text-xs">Aviseringar</span>
+            <span className="text-xs">Påminnelser</span>
           </Link>
         </li>
         <li>
