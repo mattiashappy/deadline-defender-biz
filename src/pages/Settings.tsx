@@ -162,7 +162,7 @@ const SettingsPage = () => {
             {/* Rapportera problem */}
             <div className="flex items-center justify-between py-4 border-b border-gray-800">
               <div className="flex items-center">
-                <Settings className="h-5 w-5 text-blue-400 mr-4" />
+                <SettingsIcon className="h-5 w-5 text-blue-400 mr-4" />
                 <span className="text-white">Rapportera problem med appen</span>
               </div>
               <ChevronRight className="h-5 w-5 text-gray-400" />
