@@ -13,7 +13,7 @@ const TaskListHeader = ({ onAddTask, taskCount }: TaskListHeaderProps) => {
     <div className="mb-4">
       <div className="flex justify-between items-center">
         <div>
-          <h2 className="text-xl font-bold">Uppgifter</h2>
+          <h2 className="text-xl font-bold">Att göra</h2>
           <p className="text-sm text-gray-500 mt-1">
             {taskCount} {taskCount === 1 ? 'uppgift' : 'uppgifter'} att hantera
           </p>
