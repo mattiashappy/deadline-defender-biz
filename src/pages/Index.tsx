@@ -187,7 +187,7 @@ const Index = () => {
       
       <main className="flex-1 px-4 pt-5">
         <BusinessOverview 
-          accountBalance={-3500} 
+          accountBalance={2} 
           nextPaymentDate="26 maj"
           hasUpcomingPayments={hasUpcomingPayments}
         />
