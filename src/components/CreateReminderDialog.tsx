@@ -7,12 +7,11 @@ import { Textarea } from '@/components/ui/textarea';
 import { Calendar } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Badge } from '@/components/ui/badge';
-import { Plus, Calendar as CalendarIcon, Bell, X } from 'lucide-react';
+import { Plus, Calendar as CalendarIcon, Clock } from 'lucide-react';
 import { format } from 'date-fns';
 import { sv } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
-import { CreateReminderData, ReminderNotification } from '@/types/reminder';
+import { CreateReminderData } from '@/types/reminder';
 
 interface CreateReminderDialogProps {
   onCreateReminder: (reminder: CreateReminderData) => void;
@@ -26,22 +25,20 @@ const CreateReminderDialog = ({ onCreateReminder, categories }: CreateReminderDi
   const [dueDate, setDueDate] = useState<Date>();
   const [category, setCategory] = useState('');
   const [priority, setPriority] = useState<'low' | 'medium' | 'high'>('medium');
-  const [notifications, setNotifications] = useState<Omit<ReminderNotification, 'id'>[]>([
-    { type: 'popup', triggerBefore: 1440, isActive: true } // 1 day before
-  ]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
     if (!title || !dueDate || !category) return;
 
+    // Fixed escalating notification schedule - will be handled by the parent component
     const reminderData: CreateReminderData = {
       title,
       description,
       dueDate,
       category,
       priority,
-      notifications
+      notifications: [] // Will be set by parent with fixed schedule
     };
 
     onCreateReminder(reminderData);
@@ -52,23 +49,7 @@ const CreateReminderDialog = ({ onCreateReminder, categories }: CreateReminderDi
     setDueDate(undefined);
     setCategory('');
     setPriority('medium');
-    setNotifications([{ type: 'popup', triggerBefore: 1440, isActive: true }]);
     setOpen(false);
-  };
-
-  const addNotification = () => {
-    setNotifications([...notifications, { type: 'popup', triggerBefore: 60, isActive: true }]);
-  };
-
-  const removeNotification = (index: number) => {
-    setNotifications(notifications.filter((_, i) => i !== index));
-  };
-
-  const updateNotification = (index: number, field: keyof Omit<ReminderNotification, 'id'>, value: any) => {
-    const updated = notifications.map((notif, i) => 
-      i === index ? { ...notif, [field]: value } : notif
-    );
-    setNotifications(updated);
   };
 
   return (
@@ -160,43 +141,17 @@ const CreateReminderDialog = ({ onCreateReminder, categories }: CreateReminderDi
             </Select>
           </div>
 
-          <div>
-            <div className="flex items-center justify-between mb-2">
-              <label className="text-sm font-medium">Notifieringar</label>
-              <Button type="button" variant="outline" size="sm" onClick={addNotification}>
-                <Bell className="h-3 w-3 mr-1" />
-                Lägg till
-              </Button>
+          <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+            <div className="flex items-center mb-2">
+              <Clock className="h-4 w-4 text-blue-600 mr-2" />
+              <span className="text-sm font-medium text-blue-800">Fast notisschema</span>
             </div>
-            
-            <div className="space-y-2">
-              {notifications.map((notif, index) => (
-                <div key={index} className="flex items-center gap-2 p-2 border rounded">
-                  <Select 
-                    value={notif.triggerBefore.toString()} 
-                    onValueChange={(value) => updateNotification(index, 'triggerBefore', parseInt(value))}
-                  >
-                    <SelectTrigger className="w-32">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="15">15 min</SelectItem>
-                      <SelectItem value="60">1 timme</SelectItem>
-                      <SelectItem value="1440">1 dag</SelectItem>
-                      <SelectItem value="10080">1 vecka</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <span className="text-sm text-gray-600">innan</span>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => removeNotification(index)}
-                  >
-                    <X className="h-3 w-3" />
-                  </Button>
-                </div>
-              ))}
+            <div className="text-xs text-blue-700 space-y-1">
+              <div>• 3 dagar innan deadline</div>
+              <div>• 2 dagar innan deadline</div>
+              <div>• 1 dag innan deadline</div>
+              <div>• På deadline</div>
+              <div>• Sista varning (1 dag efter deadline)</div>
             </div>
           </div>
 
