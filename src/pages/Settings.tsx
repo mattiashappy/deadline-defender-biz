@@ -62,20 +62,20 @@ const SettingsPage = () => {
   };
 
   return (
-    <div className="flex flex-col min-h-screen pb-16 bg-black text-white">
+    <div className="flex flex-col min-h-screen pb-16 bg-white text-gray-900">
       <Navbar title="Inställningar" />
       
       <main className="flex-1 px-4 pt-5">
         {/* Push Notification Warning */}
         {showPushWarning && (
-          <Alert className="mb-4 border-red-600 bg-red-900/20">
-            <AlertTriangle className="h-4 w-4 text-red-400" />
-            <AlertDescription className="text-red-200">
+          <Alert className="mb-4 border-red-600 bg-red-50">
+            <AlertTriangle className="h-4 w-4 text-red-600" />
+            <AlertDescription className="text-red-800">
               <strong>Viktigt:</strong> Push-notiser är inaktiverade. Du riskerar att missa betalningsdeadlines vilket kan leda till straffavgifter enligt Skatteverkets bestämmelser.
               <Button 
                 variant="outline" 
                 size="sm" 
-                className="ml-2 border-red-400 text-red-300 hover:bg-red-800/30"
+                className="ml-2 border-red-400 text-red-600 hover:bg-red-50"
                 onClick={() => setNotificationsEnabled(true)}
               >
                 Aktivera nu
@@ -86,28 +86,28 @@ const SettingsPage = () => {
 
         {/* Preferenser Section */}
         <div className="mb-8">
-          <h2 className="text-xl font-medium text-white mb-4">Preferenser</h2>
+          <h2 className="text-xl font-medium text-gray-900 mb-4">Preferenser</h2>
           
           <div className="space-y-0">
             {/* Notiser */}
             <div 
-              className="flex items-center justify-between py-4 border-b border-gray-800 cursor-pointer"
+              className="flex items-center justify-between py-4 border-b border-gray-200 cursor-pointer"
               onClick={() => setShowAlertSettings(!showAlertSettings)}
             >
               <div className="flex items-center">
-                <Bell className="h-5 w-5 text-blue-400 mr-4" />
-                <span className="text-white">Notiser</span>
+                <Bell className="h-5 w-5 text-blue-600 mr-4" />
+                <span className="text-gray-900">Notiser</span>
               </div>
               <ChevronRight className="h-5 w-5 text-gray-400" />
             </div>
             
             {/* Expandable Notification Settings */}
             {showAlertSettings && (
-              <div className="bg-gray-900/50 border-l-2 border-blue-400 ml-9 pl-4 py-2 space-y-3">
+              <div className="bg-gray-50 border-l-2 border-blue-600 ml-9 pl-4 py-2 space-y-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <span className="text-white font-medium">Push-notiser</span>
-                    <p className="text-xs text-gray-400">Obligatorisk för att undvika straffavgifter</p>
+                    <span className="text-gray-900 font-medium">Push-notiser</span>
+                    <p className="text-xs text-gray-600">Obligatorisk för att undvika straffavgifter</p>
                   </div>
                   <Switch
                     checked={notificationsEnabled}
@@ -117,8 +117,8 @@ const SettingsPage = () => {
                 
                 <div className="flex items-center justify-between">
                   <div>
-                    <span className="text-white">E-postnotiser</span>
-                    <p className="text-xs text-gray-400">Kompletterande notiser via e-post</p>
+                    <span className="text-gray-900">E-postnotiser</span>
+                    <p className="text-xs text-gray-600">Kompletterande notiser via e-post</p>
                   </div>
                   <Switch
                     checked={emailNotificationsEnabled}
@@ -129,22 +129,22 @@ const SettingsPage = () => {
             )}
 
             {/* Språk och region */}
-            <div className="flex items-center justify-between py-4 border-b border-gray-800">
+            <div className="flex items-center justify-between py-4 border-b border-gray-200">
               <div className="flex items-center">
-                <Globe className="h-5 w-5 text-blue-400 mr-4" />
-                <span className="text-white">Språk och region</span>
+                <Globe className="h-5 w-5 text-blue-600 mr-4" />
+                <span className="text-gray-900">Språk och region</span>
               </div>
               <ChevronRight className="h-5 w-5 text-gray-400" />
             </div>
 
             {/* Appens utseende */}
-            <div className="flex items-center justify-between py-4 border-b border-gray-800">
+            <div className="flex items-center justify-between py-4 border-b border-gray-200">
               <div className="flex items-center">
-                <Layers className="h-5 w-5 text-blue-400 mr-4" />
-                <span className="text-white">Appens utseende</span>
+                <Layers className="h-5 w-5 text-blue-600 mr-4" />
+                <span className="text-gray-900">Appens utseende</span>
               </div>
               <div className="flex items-center">
-                <span className="text-gray-400 mr-2">{darkMode ? 'Mörkt' : 'Ljust'}</span>
+                <span className="text-gray-600 mr-2">{darkMode ? 'Mörkt' : 'Ljust'}</span>
                 <Switch
                   checked={darkMode}
                   onCheckedChange={setDarkMode}
@@ -156,50 +156,50 @@ const SettingsPage = () => {
 
         {/* Om Section */}
         <div className="mb-8">
-          <h2 className="text-xl font-medium text-white mb-4">Om</h2>
+          <h2 className="text-xl font-medium text-gray-900 mb-4">Om</h2>
           
           <div className="space-y-0">
             {/* Rapportera problem */}
-            <div className="flex items-center justify-between py-4 border-b border-gray-800">
+            <div className="flex items-center justify-between py-4 border-b border-gray-200">
               <div className="flex items-center">
-                <SettingsIcon className="h-5 w-5 text-blue-400 mr-4" />
-                <span className="text-white">Rapportera problem med appen</span>
+                <SettingsIcon className="h-5 w-5 text-blue-600 mr-4" />
+                <span className="text-gray-900">Rapportera problem med appen</span>
               </div>
               <ChevronRight className="h-5 w-5 text-gray-400" />
             </div>
 
             {/* Skicka feedback */}
-            <div className="flex items-center justify-between py-4 border-b border-gray-800">
+            <div className="flex items-center justify-between py-4 border-b border-gray-200">
               <div className="flex items-center">
-                <MessageSquare className="h-5 w-5 text-blue-400 mr-4" />
-                <span className="text-white">Skicka feedback på appen</span>
+                <MessageSquare className="h-5 w-5 text-blue-600 mr-4" />
+                <span className="text-gray-900">Skicka feedback på appen</span>
               </div>
               <ChevronRight className="h-5 w-5 text-gray-400" />
             </div>
 
             {/* Integritet och villkor */}
-            <div className="flex items-center justify-between py-4 border-b border-gray-800">
+            <div className="flex items-center justify-between py-4 border-b border-gray-200">
               <div className="flex items-center">
-                <Shield className="h-5 w-5 text-blue-400 mr-4" />
-                <span className="text-white">Integritet och villkor</span>
+                <Shield className="h-5 w-5 text-blue-600 mr-4" />
+                <span className="text-gray-900">Integritet och villkor</span>
               </div>
               <ChevronRight className="h-5 w-5 text-gray-400" />
             </div>
 
             {/* Version och licenser */}
-            <div className="flex items-center justify-between py-4 border-b border-gray-800">
+            <div className="flex items-center justify-between py-4 border-b border-gray-200">
               <div className="flex items-center">
-                <User className="h-5 w-5 text-blue-400 mr-4" />
-                <span className="text-white">Version och licenser</span>
+                <User className="h-5 w-5 text-blue-600 mr-4" />
+                <span className="text-gray-900">Version och licenser</span>
               </div>
               <ChevronRight className="h-5 w-5 text-gray-400" />
             </div>
 
             {/* Betygsätt i App Store */}
-            <div className="flex items-center justify-between py-4 border-b border-gray-800">
+            <div className="flex items-center justify-between py-4 border-b border-gray-200">
               <div className="flex items-center">
-                <Star className="h-5 w-5 text-blue-400 mr-4" />
-                <span className="text-white">Betygsätt i App Store</span>
+                <Star className="h-5 w-5 text-blue-600 mr-4" />
+                <span className="text-gray-900">Betygsätt i App Store</span>
               </div>
               <div className="flex items-center">
                 <Share className="h-4 w-4 text-gray-400" />
@@ -210,10 +210,10 @@ const SettingsPage = () => {
             <div className="py-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center">
-                  <Share className="h-5 w-5 text-blue-400 mr-4" />
+                  <Share className="h-5 w-5 text-blue-600 mr-4" />
                   <div>
-                    <span className="text-white">Tipsa en vän</span>
-                    <p className="text-xs text-gray-400">Skicka Skattebetalningsappen till en vän</p>
+                    <span className="text-gray-900">Tipsa en vän</span>
+                    <p className="text-xs text-gray-600">Skicka Skattebetalningsappen till en vän</p>
                   </div>
                 </div>
               </div>
