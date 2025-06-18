@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import Navbar from '@/components/Navbar';
 import CategorySelector from '@/components/CategorySelector';
@@ -74,20 +73,11 @@ const categories = [
 
 const Index = () => {
   const [tasks, setTasks] = useState<Task[]>(mockTasks);
-  const [activeCategory, setActiveCategory] = useState('all');
   const [selectedTask, setSelectedTask] = useState<Task | null>(null);
   const [activePath, setActivePath] = useState('/app');
   
-  // Filtrera uppgifter baserat på aktiva kategorier
-  const filteredTasks = tasks.filter(task => {
-    // Filtrera efter kategori
-    if (activeCategory !== 'all' && 
-        task.category.toLowerCase() !== activeCategory) {
-      return false;
-    }
-    
-    return true;
-  });
+  // Visa alla uppgifter utan filtrering
+  const filteredTasks = tasks;
   
   // Beräkna antal försenade uppgifter
   const overdueTasks = tasks.filter(task => !task.isCompleted && task.dueDate < new Date());
@@ -195,12 +185,6 @@ const Index = () => {
         <TaskListHeader 
           onAddTask={handleAddTask}
           taskCount={filteredTasks.length}
-        />
-        
-        <CategorySelector 
-          categories={categories} 
-          activeCategory={activeCategory} 
-          onCategoryChange={setActiveCategory} 
         />
         
         <TaskList 

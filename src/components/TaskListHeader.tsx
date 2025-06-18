@@ -1,7 +1,5 @@
 
 import React from 'react';
-import { Info } from 'lucide-react';
-import TaskFilter from '@/components/TaskFilter';
 
 interface TaskListHeaderProps {
   onAddTask: () => void;
@@ -19,7 +17,6 @@ const TaskListHeader = ({ onAddTask, taskCount }: TaskListHeaderProps) => {
           </p>
         </div>
       </div>
-      <TaskFilter />
     </div>
   );
 };
