@@ -19,7 +19,7 @@ const BusinessOverview = ({
   
   return (
     <div className="bg-white p-5 rounded-lg shadow mb-6">
-      <h2 className="text-lg font-medium mb-2">Att göra</h2>
+      <h2 className="text-lg font-medium mb-2">Företagsöversikt</h2>
       
       <div className="flex justify-between items-start mb-4">
         <div className="space-y-1">
