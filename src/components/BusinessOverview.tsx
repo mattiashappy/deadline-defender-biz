@@ -1,8 +1,14 @@
 
 import React from 'react';
-import { CreditCard, Calendar, Bell, AlertCircle, Info, ChevronDown } from 'lucide-react';
-import { HoverCard, HoverCardTrigger, HoverCardContent } from '@/components/ui/hover-card';
+import { ChevronDown, ArrowRight } from 'lucide-react';
 import { Collapsible, CollapsibleTrigger, CollapsibleContent } from '@/components/ui/collapsible';
+
+interface Transaction {
+  id: string;
+  date: string;
+  description: string;
+  amount: number;
+}
 
 interface BusinessOverviewProps {
   accountBalance: number;
@@ -15,71 +21,111 @@ const BusinessOverview = ({
   nextPaymentDate,
   hasUpcomingPayments = false 
 }: BusinessOverviewProps) => {
-  const isNegativeBalance = accountBalance < 0;
-  const upcomingPaymentAmount = 6420; // Arbetsgivaravgift
-  const totalPotentialDebt = Math.abs(accountBalance) + upcomingPaymentAmount;
-  
+  // Mock transactions data
+  const transactions: Transaction[] = [
+    {
+      id: '1',
+      date: '2025-05-14',
+      description: 'Utbetalning',
+      amount: -8095
+    },
+    {
+      id: '2',
+      date: '2025-05-12',
+      description: 'Moms jan 2025 - mars 2025',
+      amount: 8095
+    },
+    {
+      id: '3',
+      date: '2025-02-06',
+      description: 'Utbetalning',
+      amount: -848
+    },
+    {
+      id: '4',
+      date: '2025-02-05',
+      description: 'Moms okt 2024 - dec 2024',
+      amount: 848
+    },
+    {
+      id: '5',
+      date: '2024-11-14',
+      description: 'Utbetalning',
+      amount: -453
+    }
+  ];
+
+  const formatAmount = (amount: number) => {
+    const sign = amount >= 0 ? '+' : '';
+    return `${sign}${amount.toLocaleString('sv-SE')} kr`;
+  };
+
+  const formatDate = (dateString: string) => {
+    const date = new Date(dateString);
+    return date.toLocaleDateString('sv-SE');
+  };
+
   return (
     <Collapsible className="bg-white rounded-lg shadow mb-6">
       <CollapsibleTrigger className="w-full p-5 text-left hover:bg-gray-50 transition-colors">
         <div className="flex justify-between items-center">
-          <h2 className="text-lg font-medium">Företagsöversikt</h2>
+          <h2 className="text-lg font-medium">Skattekonto</h2>
           <ChevronDown className="h-5 w-5 text-gray-500 transition-transform duration-200 data-[state=open]:rotate-180" />
         </div>
       </CollapsibleTrigger>
       
       <CollapsibleContent className="px-5 pb-5">
-        <div className="flex justify-between items-start mb-4">
-          <div className="space-y-1">
-            <p className="text-sm text-gray-600">Skattekonto</p>
-            <p className={cn(
-              "text-xl font-medium",
-              isNegativeBalance ? "text-red-600" : "text-gray-900"
-            )}>
-              {accountBalance.toLocaleString('sv-SE')} kr
-            </p>
-            
-            <div className="flex items-center text-sm text-amber-700 mt-1">
-              <AlertCircle className="h-4 w-4 mr-1 flex-shrink-0" />
-              <p className="text-xs">Du har haft en skuld i ditt skattekonto och får en ränta på 1 875 kr som måste betalas in.</p>
+        <div className="space-y-4">
+          {/* Saldo Section */}
+          <div>
+            <h3 className="text-lg font-semibold mb-2">Saldo</h3>
+            <div className="text-2xl font-bold text-green-600">
+              {formatAmount(accountBalance)}
             </div>
           </div>
-          
-          <div className="bg-gray-100 p-2 rounded-lg">
-            <CreditCard className="h-5 w-5 text-gray-500" />
-          </div>
-        </div>
-        
-        <div className="border-t pt-3 mt-2">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center text-sm">
-              <Calendar className="h-4 w-4 mr-2 text-gray-500" />
-              <span className="text-gray-700">Nästa betalning: {nextPaymentDate}</span>
+
+          {/* Senaste transaktioner Section */}
+          <div>
+            <h3 className="text-lg font-semibold mb-3">Senaste transaktioner</h3>
+            <div className="space-y-2">
+              {transactions.map((transaction) => (
+                <div key={transaction.id} className="flex justify-between items-center py-2 border-b border-gray-100 last:border-b-0">
+                  <div className="flex-1">
+                    <div className="text-sm text-gray-600">
+                      {formatDate(transaction.date)}
+                    </div>
+                    <div className="font-medium text-gray-900">
+                      {transaction.description}
+                    </div>
+                  </div>
+                  <div className={`font-medium ${
+                    transaction.amount >= 0 ? 'text-green-600' : 'text-red-600'
+                  }`}>
+                    {formatAmount(transaction.amount)}
+                  </div>
+                </div>
+              ))}
             </div>
-            
-            {hasUpcomingPayments && (
-              <div className="bg-amber-100 text-amber-800 text-xs py-1 px-2 rounded flex items-center">
-                <AlertCircle className="h-3 w-3 mr-1" />
-                <span>Arbetsgivaravgift: {upcomingPaymentAmount.toLocaleString('sv-SE')} kr</span>
-              </div>
-            )}
           </div>
-          
-          {isNegativeBalance && hasUpcomingPayments && (
-            <div className="mt-2 text-xs text-red-600">
-              <AlertCircle className="h-3 w-3 mr-1 inline" />
-              Om betalning inte sker kommer skulden att öka till {totalPotentialDebt.toLocaleString('sv-SE')} kr och räntan kan höjas till 18,75%.
-            </div>
-          )}
+
+          {/* Link to Skattekonto */}
+          <div className="pt-3 border-t border-gray-200">
+            <button className="flex items-center text-blue-600 hover:text-blue-800 transition-colors">
+              <ArrowRight className="h-4 w-4 mr-1" />
+              <span className="text-sm font-medium">Skattekonto</span>
+            </button>
+          </div>
+
+          {/* Footer information */}
+          <div className="text-xs text-gray-500 pt-2">
+            Informationen om saldo och senaste transaktioner
+            <br />
+            uppdaterades senast den 12 juni 2025 kl. 03:03.
+          </div>
         </div>
       </CollapsibleContent>
     </Collapsible>
   );
-};
-
-// Helper för className concatenation
-const cn = (...classes: (string | undefined | boolean)[]) => {
-  return classes.filter(Boolean).join(' ');
 };
 
 export default BusinessOverview;
