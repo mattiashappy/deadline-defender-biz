@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Calendar, AlertCircle, CreditCard, Clock } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -16,6 +15,7 @@ export interface Task {
   priority: 'high' | 'medium' | 'low';
   amount?: number;
   penaltyWarning?: string;
+  companyId?: string;
 }
 
 interface TaskCardProps {

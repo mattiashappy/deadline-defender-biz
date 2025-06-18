@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import Navbar from '@/components/Navbar';
-import CategorySelector from '@/components/CategorySelector';
 import { Task } from '@/components/TaskCard';
 import TaskDetail from '@/components/TaskDetail';
 import BottomNav from '@/components/BottomNav';
@@ -9,7 +8,7 @@ import TaskListHeader from '@/components/TaskListHeader';
 import TaskList from '@/components/TaskList';
 import { toast } from 'sonner';
 
-// Mockdata för vårt första tillstånd
+// Mockdata för vårt första tillstånd med företagsinformation
 const mockTasks: Task[] = [
   {
     id: '1',
@@ -20,7 +19,8 @@ const mockTasks: Task[] = [
     isCompleted: false,
     priority: 'high',
     amount: 8753,
-    penaltyWarning: 'Om detta inte betalas in i tid riskerar du böter på 1250 kr'
+    penaltyWarning: 'Om detta inte betalas in i tid riskerar du böter på 1250 kr',
+    companyId: '1'
   },
   {
     id: '2',
@@ -30,7 +30,8 @@ const mockTasks: Task[] = [
     category: 'Lön',
     isCompleted: false,
     priority: 'medium',
-    amount: 6420
+    amount: 6420,
+    companyId: '1'
   },
   {
     id: '3',
@@ -39,7 +40,8 @@ const mockTasks: Task[] = [
     dueDate: new Date(2025, 6, 15), // Juli 15, 2025
     category: 'Tillstånd',
     isCompleted: false,
-    priority: 'medium'
+    priority: 'medium',
+    companyId: '2'
   },
   {
     id: '4',
@@ -48,7 +50,8 @@ const mockTasks: Task[] = [
     dueDate: new Date(2025, 6, 31), // Juli 31, 2025
     category: 'Rapportering',
     isCompleted: true,
-    priority: 'low'
+    priority: 'low',
+    companyId: '2'
   },
   {
     id: '5',
@@ -58,33 +61,28 @@ const mockTasks: Task[] = [
     category: 'Försäkring',
     isCompleted: false,
     priority: 'high',
-    amount: 4500
+    amount: 4500,
+    companyId: '3'
   }
-];
-
-const categories = [
-  { id: 'all', name: 'Alla', count: 5 },
-  { id: 'taxes', name: 'Skatter', count: 1 },
-  { id: 'payroll', name: 'Lön', count: 1 },
-  { id: 'licenses', name: 'Tillstånd', count: 1 },
-  { id: 'reporting', name: 'Rapportering', count: 1 },
-  { id: 'insurance', name: 'Försäkring', count: 1 }
 ];
 
 const Index = () => {
   const [tasks, setTasks] = useState<Task[]>(mockTasks);
   const [selectedTask, setSelectedTask] = useState<Task | null>(null);
   const [activePath, setActivePath] = useState('/app');
+  const [selectedCompanies, setSelectedCompanies] = useState<string[]>(['1', '2', '3']); // All companies selected by default
   
-  // Visa alla uppgifter utan filtrering
-  const filteredTasks = tasks;
+  // Filtrera uppgifter baserat på valda bolag
+  const filteredTasks = tasks.filter(task => 
+    selectedCompanies.length === 0 || selectedCompanies.includes(task.companyId || '1')
+  );
   
   // Beräkna antal försenade uppgifter
-  const overdueTasks = tasks.filter(task => !task.isCompleted && task.dueDate < new Date());
+  const overdueTasks = filteredTasks.filter(task => !task.isCompleted && task.dueDate < new Date());
   const hasOverdueTasks = overdueTasks.length > 0;
   
   // Beräkna kommande betalningar
-  const upcomingPayments = tasks.filter(task => 
+  const upcomingPayments = filteredTasks.filter(task => 
     !task.isCompleted && 
     task.dueDate >= new Date() && 
     task.amount && 
@@ -122,7 +120,7 @@ const Index = () => {
   
   // Visa notifikationstoast
   const handleNotificationClick = () => {
-    const overdueTasks = tasks.filter(task => !task.isCompleted && task.dueDate < new Date());
+    const overdueTasks = filteredTasks.filter(task => !task.isCompleted && task.dueDate < new Date());
     
     if (overdueTasks.length > 0) {
       toast("Du har försenade uppgifter", {
@@ -155,7 +153,8 @@ const Index = () => {
             category: "Skatter",
             isCompleted: false,
             priority: "high",
-            amount: 8753
+            amount: 8753,
+            companyId: selectedCompanies[0] || '1'
           };
           
           setTasks([...tasks, newTask]);
@@ -166,6 +165,10 @@ const Index = () => {
         }
       }
     });
+  };
+  
+  const handleCompanySelectionChange = (companies: string[]) => {
+    setSelectedCompanies(companies);
   };
   
   return (
@@ -185,6 +188,8 @@ const Index = () => {
         <TaskListHeader 
           onAddTask={handleAddTask}
           taskCount={filteredTasks.length}
+          selectedCompanies={selectedCompanies}
+          onCompanySelectionChange={handleCompanySelectionChange}
         />
         
         <TaskList 
