@@ -26,9 +26,9 @@ export const mockTasks: Task[] = [
   },
   {
     id: '3',
-    title: 'Periodisk sammanställning för juni 2025',
-    description: 'Periodiska sammanställningen ska vara inskickad senaste 20 juli 2025',
-    dueDate: new Date(2025, 6, 20), // 20 juli 2025 (month is 0-indexed)
+    title: 'Periodisk sammanställning för maj 2025',
+    description: 'Periodiska sammanställningen ska vara inskickad senaste 20 juni 2025',
+    dueDate: new Date(2025, 5, 20), // 20 juni 2025 (month is 0-indexed)
     category: 'Tillstånd',
     isCompleted: false,
     priority: 'medium',
