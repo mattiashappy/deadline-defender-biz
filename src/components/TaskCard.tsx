@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { cn } from '@/lib/utils';
 import { Triangle } from 'lucide-react';
@@ -68,44 +69,51 @@ const TaskCard = ({ task, onComplete, onClick }: TaskCardProps) => {
       )}
       onClick={() => onClick(task)}
     >
-      <div className="flex-1">
-        <div className="flex items-center justify-between mb-2">
-          <div className="text-sm text-gray-500 font-medium">
-            {format(task.dueDate, 'd MMM', { locale: sv })}
+      <div className="flex gap-4">
+        <div className="flex flex-col items-center text-center min-w-[40px]">
+          <div className="text-lg font-bold text-gray-900">
+            {format(task.dueDate, 'd', { locale: sv })}
           </div>
-          <div className="flex items-center gap-1">
-            {shouldShowTriangle && (
-              <Triangle className="h-3 w-3 text-red-600 fill-red-600" />
-            )}
-            <span className={cn(
-              "text-xs font-medium px-2 py-1 rounded-full",
-              getStatusBgColor(),
-              getStatusColor()
+          <div className="text-xs text-gray-500 uppercase">
+            {format(task.dueDate, 'MMM', { locale: sv })}
+          </div>
+        </div>
+        
+        <div className="flex-1">
+          <div className="flex items-center justify-between mb-1">
+            <h3 className={cn(
+              "font-medium text-base",
+              task.isCompleted && "line-through"
             )}>
-              {getStatusText()}
-            </span>
+              {task.title}
+            </h3>
+            <div className="flex items-center gap-1">
+              {shouldShowTriangle && (
+                <Triangle className="h-3 w-3 text-red-600 fill-red-600" />
+              )}
+              <span className={cn(
+                "text-xs font-medium px-2 py-1 rounded-full",
+                getStatusBgColor(),
+                getStatusColor()
+              )}>
+                {getStatusText()}
+              </span>
+            </div>
           </div>
-        </div>
-        
-        <h3 className={cn(
-          "font-medium text-lg mb-1",
-          task.isCompleted && "line-through"
-        )}>
-          {task.title}
-        </h3>
-        
-        {task.description && (
-          <p className="text-gray-600 text-sm">
-            {task.description}
-          </p>
-        )}
-      </div>
+          
+          {task.description && (
+            <p className="text-gray-600 text-sm">
+              {task.description}
+            </p>
+          )}
 
-      {task.isCompleted && (
-        <div className="mt-2 text-xs text-green-600 font-medium">
-          ✓ Slutförd
+          {task.isCompleted && (
+            <div className="mt-2 text-xs text-green-600 font-medium">
+              ✓ Slutförd
+            </div>
+          )}
         </div>
-      )}
+      </div>
     </div>
   );
 };
