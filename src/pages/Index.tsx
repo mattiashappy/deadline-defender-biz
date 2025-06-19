@@ -14,7 +14,7 @@ const mockTasks: Task[] = [
     id: '1',
     title: 'Lämna in momsdeklaration',
     description: 'Lämna in kvartalsvis momsdeklaration för Q1.',
-    dueDate: new Date(2025, 5, 18), // Juni 18, 2025
+    dueDate: new Date(Date.now() + 24 * 60 * 60 * 1000), // Tomorrow
     category: 'Skatter',
     isCompleted: false,
     priority: 'high',
@@ -26,10 +26,10 @@ const mockTasks: Task[] = [
     id: '2',
     title: 'Betala arbetsgivaravgifter',
     description: 'Hantera månatliga arbetsgivaravgifter.',
-    dueDate: new Date(2025, 4, 30), // Maj 30, 2025
+    dueDate: new Date(Date.now() + 24 * 60 * 60 * 1000), // Tomorrow
     category: 'Lön',
     isCompleted: false,
-    priority: 'medium',
+    priority: 'high',
     amount: 6420,
     companyId: '1'
   },
