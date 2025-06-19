@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { ChevronDown, ArrowRight } from 'lucide-react';
 import { Collapsible, CollapsibleTrigger, CollapsibleContent } from '@/components/ui/collapsible';
@@ -59,7 +60,10 @@ const BusinessOverview = ({
     <Collapsible className="bg-white rounded-lg shadow mb-6">
       <CollapsibleTrigger className="w-full p-5 text-left hover:bg-gray-50 transition-colors">
         <div className="flex justify-between items-center">
-          <h2 className="text-lg font-medium">Skattekonto - Saldo -63 500 kr</h2>
+          <div className="flex items-center gap-2">
+            <h2 className="text-lg font-medium">Skattekonto</h2>
+            <span className="text-sm text-red-600">-63 500 kr</span>
+          </div>
           <ChevronDown className="h-5 w-5 text-gray-500 transition-transform duration-200 data-[state=open]:rotate-180" />
         </div>
       </CollapsibleTrigger>
