@@ -21,32 +21,8 @@ const BusinessOverview = ({
   nextPaymentDate,
   hasUpcomingPayments = false 
 }: BusinessOverviewProps) => {
-  // Updated transactions data based on the image
+  // Updated transactions data starting from 2025-06-01
   const transactions: Transaction[] = [
-    {
-      id: '1',
-      date: '2025-06-12',
-      description: 'Tillfälligt betalningsanstånd upphör',
-      amount: -55403
-    },
-    {
-      id: '2',
-      date: '2025-06-12',
-      description: 'Avgift för tillfälligt anstånd',
-      amount: -1995
-    },
-    {
-      id: '3',
-      date: '2025-06-12',
-      description: 'Debiterad preliminärskatt',
-      amount: -5916
-    },
-    {
-      id: '4',
-      date: '2025-06-03',
-      description: 'Inbetalning bokförd 250602',
-      amount: 6000
-    },
     {
       id: '5',
       date: '2025-06-01',
@@ -99,28 +75,25 @@ const BusinessOverview = ({
             </div>
           </div>
 
-          {/* Senaste transaktioner Section */}
-          <div>
-            <h3 className="text-lg font-semibold mb-3">Senaste transaktioner</h3>
-            <div className="space-y-2">
-              {transactions.map((transaction) => (
-                <div key={transaction.id} className="flex justify-between items-center py-2 border-b border-gray-100 last:border-b-0">
-                  <div className="flex-1">
-                    <div className="text-sm text-gray-600">
-                      {formatDate(transaction.date)}
-                    </div>
-                    <div className="font-medium text-gray-900">
-                      {transaction.description}
-                    </div>
+          {/* Transactions without "Senaste transaktioner" header */}
+          <div className="space-y-2">
+            {transactions.map((transaction) => (
+              <div key={transaction.id} className="flex justify-between items-center py-2 border-b border-gray-100 last:border-b-0">
+                <div className="flex-1">
+                  <div className="text-sm text-gray-600">
+                    {formatDate(transaction.date)}
                   </div>
-                  <div className={`font-medium ${
-                    transaction.amount >= 0 ? 'text-green-600' : 'text-red-600'
-                  }`}>
-                    {formatAmount(transaction.amount)}
+                  <div className="font-medium text-gray-900">
+                    {transaction.description}
                   </div>
                 </div>
-              ))}
-            </div>
+                <div className={`font-medium ${
+                  transaction.amount >= 0 ? 'text-green-600' : 'text-red-600'
+                }`}>
+                  {formatAmount(transaction.amount)}
+                </div>
+              </div>
+            ))}
           </div>
 
           {/* Links */}
