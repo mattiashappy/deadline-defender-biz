@@ -32,6 +32,7 @@ export const mockTasks: Task[] = [
     category: 'Tillstånd',
     isCompleted: false,
     priority: 'medium',
+    penaltyWarning: 'Om detta inte betalas in tid riskerar du böter på 1250 kr',
     companyId: '2'
   },
   {
