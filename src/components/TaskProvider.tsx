@@ -18,9 +18,9 @@ const mockTasks: Task[] = [
   },
   {
     id: '2',
-    title: 'Lämna arbetsgivardeklaration',
-    description: 'Lämna in arbetsgivardeklaration för Juni 2025.',
-    dueDate: new Date(Date.now() + 24 * 60 * 60 * 1000), // Tomorrow
+    title: 'Arbetsgivardeklaration för juni 2025',
+    description: 'Deklarationen ska vara inskickad senast 14 juli 2025.',
+    dueDate: new Date(2025, 6, 14), // 14 juli 2025 (month is 0-indexed)
     category: 'Lön',
     isCompleted: false,
     priority: 'high',
