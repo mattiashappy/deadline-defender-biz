@@ -82,25 +82,10 @@ const TaskDetail = ({ task, onClose, onComplete }: TaskDetailProps) => {
             </div>
 
             <div className="flex items-center justify-between">
-              <span className="text-sm font-medium text-gray-500">Datum</span>
+              <span className="text-sm font-medium text-gray-500">Sista dag</span>
               <div className="flex items-center text-sm text-gray-700">
                 <Calendar className="h-4 w-4 mr-1" />
                 <span>{format(task.dueDate, 'MMM d, yyyy', { locale: sv })}</span>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between">
-              <span className="text-sm font-medium text-gray-500">Tid</span>
-              <div className="flex items-center text-sm text-gray-700">
-                <Clock className="h-4 w-4 mr-1" />
-                <span>{format(task.dueDate, 'HH:mm')}</span>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between">
-              <span className="text-sm font-medium text-gray-500">Kategori</span>
-              <div className="bg-gray-100 inline-block px-3 py-1 rounded-full text-sm">
-                {task.category}
               </div>
             </div>
 
