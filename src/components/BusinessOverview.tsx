@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { ChevronDown, ArrowRight } from 'lucide-react';
 import { Collapsible, CollapsibleTrigger, CollapsibleContent } from '@/components/ui/collapsible';
@@ -94,18 +93,6 @@ const BusinessOverview = ({
                 </div>
               </div>
             ))}
-          </div>
-
-          {/* Links */}
-          <div className="space-y-2">
-            <button className="flex items-center text-blue-600 hover:text-blue-800 transition-colors">
-              <ArrowRight className="h-4 w-4 mr-1" />
-              <span className="text-sm font-medium">Skattekonto</span>
-            </button>
-            <button className="flex items-center text-blue-600 hover:text-blue-800 transition-colors">
-              <ArrowRight className="h-4 w-4 mr-1" />
-              <span className="text-sm font-medium">Utbetalningskonto</span>
-            </button>
           </div>
 
           {/* Kommande transaktioner Section */}
