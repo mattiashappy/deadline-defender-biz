@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Calendar, Clock, AlertCircle } from 'lucide-react';
 import { Task } from '@/types/task';
@@ -45,8 +44,8 @@ const TaskDetail = ({ task, onClose, onComplete }: TaskDetailProps) => {
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-end justify-center z-50 p-4 md:items-center">
-      <div className="bg-white rounded-t-xl md:rounded-xl w-full max-w-md max-h-[85vh] overflow-y-auto animate-in slide-in-from-bottom">
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+      <div className="bg-white rounded-xl w-full max-w-md max-h-[85vh] overflow-y-auto animate-in slide-in-from-bottom">
         <div className="p-5">
           <div className="flex justify-between items-start mb-4">
             <h2 className="text-xl font-bold pr-4">{task.title}</h2>
