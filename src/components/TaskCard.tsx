@@ -23,11 +23,6 @@ interface TaskCardProps {
 }
 
 const TaskCard = ({ task, onComplete, onClick }: TaskCardProps) => {
-  const handleCheckboxClick = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    onComplete(task.id);
-  };
-
   const daysRemaining = Math.ceil((task.dueDate.getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24));
   const isOverdue = daysRemaining < 0;
 
@@ -72,59 +67,33 @@ const TaskCard = ({ task, onComplete, onClick }: TaskCardProps) => {
       )}
       onClick={() => onClick(task)}
     >
-      <div className="flex items-start justify-between">
-        <div className="flex-1 pr-4">
-          <div className="flex items-center gap-2 mb-1">
-            <h3 className={cn(
-              "font-medium text-lg",
-              task.isCompleted && "line-through"
+      <div className="flex-1">
+        <div className="flex items-center gap-2 mb-1">
+          <h3 className={cn(
+            "font-medium text-lg",
+            task.isCompleted && "line-through"
+          )}>
+            {task.title}
+          </h3>
+          <div className="flex items-center gap-1">
+            {shouldShowTriangle && (
+              <Triangle className="h-3 w-3 text-red-600 fill-red-600" />
+            )}
+            <span className={cn(
+              "text-xs font-medium px-2 py-1 rounded-full",
+              getStatusBgColor(),
+              getStatusColor()
             )}>
-              {task.title}
-            </h3>
-            <div className="flex items-center gap-1">
-              {shouldShowTriangle && (
-                <Triangle className="h-3 w-3 text-red-600 fill-red-600" />
-              )}
-              <span className={cn(
-                "text-xs font-medium px-2 py-1 rounded-full",
-                getStatusBgColor(),
-                getStatusColor()
-              )}>
-                {getStatusText()}
-              </span>
-            </div>
+              {getStatusText()}
+            </span>
           </div>
-          
-          {task.description && (
-            <p className="text-gray-600 text-sm">
-              {task.description}
-            </p>
-          )}
         </div>
         
-        <div className="ml-4" onClick={handleCheckboxClick}>
-          <div className="relative w-6 h-6">
-            <input 
-              type="checkbox" 
-              className="peer absolute w-full h-6 opacity-0 cursor-pointer z-10"
-              checked={task.isCompleted}
-              onChange={() => {}}
-            />
-            <div className="border-2 border-gray-300 rounded-full w-6 h-6 flex items-center justify-center peer-checked:bg-green-500 peer-checked:border-green-500 transition-all">
-              <svg 
-                className="w-3 h-3 text-white opacity-0 peer-checked:opacity-100"
-                viewBox="0 0 24 24" 
-                fill="none" 
-                stroke="currentColor" 
-                strokeWidth="4"
-                strokeLinecap="round" 
-                strokeLinejoin="round"
-              >
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-            </div>
-          </div>
-        </div>
+        {task.description && (
+          <p className="text-gray-600 text-sm">
+            {task.description}
+          </p>
+        )}
       </div>
 
       {task.isCompleted && (
