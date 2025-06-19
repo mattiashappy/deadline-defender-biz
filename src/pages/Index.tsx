@@ -70,7 +70,7 @@ const Index = () => {
   const [tasks, setTasks] = useState<Task[]>(mockTasks);
   const [selectedTask, setSelectedTask] = useState<Task | null>(null);
   const [activePath, setActivePath] = useState('/app');
-  const [selectedCompanies, setSelectedCompanies] = useState<string[]>(['1', '2', '3']); // All companies selected by default
+  const [selectedCompanies, setSelectedCompanies] = useState<string[]>(['1', '2', '3', '4', '5']); // All companies selected by default
   
   // Filtrera uppgifter baserat på valda bolag
   const filteredTasks = tasks.filter(task => 

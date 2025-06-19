@@ -1,6 +1,7 @@
 
 import React from 'react';
 import { cn } from '@/lib/utils';
+import { Triangle } from 'lucide-react';
 
 export interface Task {
   id: string;
@@ -29,25 +30,38 @@ const TaskCard = ({ task, onComplete, onClick }: TaskCardProps) => {
 
   const daysRemaining = Math.ceil((task.dueDate.getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24));
   const isOverdue = daysRemaining < 0;
-  const isHighPriority = task.priority === 'high';
 
   const getBorderColor = () => {
-    if (isOverdue) return 'border-red-500';
-    if (isHighPriority) return 'border-red-400';
-    return 'border-gray-200';
+    if (isOverdue || daysRemaining <= 1) return 'border-red-500';
+    if (daysRemaining <= 5) return 'border-red-400';
+    if (daysRemaining <= 15) return 'border-orange-400';
+    if (daysRemaining <= 20) return 'border-yellow-400';
+    return 'border-blue-400';
   };
 
   const getStatusColor = () => {
-    if (isOverdue) return 'text-red-600';
-    if (isHighPriority) return 'text-red-500';
-    return 'text-gray-600';
+    if (isOverdue || daysRemaining <= 1) return 'text-red-600';
+    if (daysRemaining <= 5) return 'text-red-500';
+    if (daysRemaining <= 15) return 'text-orange-500';
+    if (daysRemaining <= 20) return 'text-yellow-600';
+    return 'text-blue-500';
+  };
+
+  const getStatusBgColor = () => {
+    if (isOverdue || daysRemaining <= 1) return 'bg-red-50';
+    if (daysRemaining <= 5) return 'bg-red-50';
+    if (daysRemaining <= 15) return 'bg-orange-50';
+    if (daysRemaining <= 20) return 'bg-yellow-50';
+    return 'bg-blue-50';
   };
 
   const getStatusText = () => {
     if (isOverdue) return `Försenad med ${Math.abs(daysRemaining)} dagar`;
-    if (isHighPriority) return 'Hög';
-    return '';
+    if (daysRemaining === 0) return 'Förfaller idag';
+    return `${daysRemaining} dagar kvar`;
   };
+
+  const shouldShowTriangle = daysRemaining === 1;
 
   return (
     <div 
@@ -67,11 +81,18 @@ const TaskCard = ({ task, onComplete, onClick }: TaskCardProps) => {
             )}>
               {task.title}
             </h3>
-            {(isOverdue || isHighPriority) && (
-              <span className={cn("text-xs font-medium px-2 py-1 rounded-full bg-red-50", getStatusColor())}>
+            <div className="flex items-center gap-1">
+              {shouldShowTriangle && (
+                <Triangle className="h-3 w-3 text-red-600 fill-red-600" />
+              )}
+              <span className={cn(
+                "text-xs font-medium px-2 py-1 rounded-full",
+                getStatusBgColor(),
+                getStatusColor()
+              )}>
                 {getStatusText()}
               </span>
-            )}
+            </div>
           </div>
           
           {task.description && (
@@ -85,7 +106,7 @@ const TaskCard = ({ task, onComplete, onClick }: TaskCardProps) => {
           <div className="relative w-6 h-6">
             <input 
               type="checkbox" 
-              className="peer absolute w-full h-full opacity-0 cursor-pointer z-10"
+              className="peer absolute w-full h-6 opacity-0 cursor-pointer z-10"
               checked={task.isCompleted}
               onChange={() => {}}
             />

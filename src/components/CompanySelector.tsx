@@ -24,6 +24,8 @@ const mockCompanies: Company[] = [
   { id: '1', name: 'Mitt Företag AB', orgNumber: '556123-4567' },
   { id: '2', name: 'Startup Innovation HB', orgNumber: '969876-5432' },
   { id: '3', name: 'Konsult & Partner AB', orgNumber: '556789-0123' },
+  { id: '4', name: 'Digital Solutions AB', orgNumber: '556456-7890' },
+  { id: '5', name: 'Nordic Trade HB', orgNumber: '969654-3210' },
 ];
 
 const CompanySelector = ({ selectedCompanies, onSelectionChange }: CompanySelectorProps) => {
