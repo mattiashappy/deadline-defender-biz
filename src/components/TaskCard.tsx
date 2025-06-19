@@ -1,7 +1,8 @@
-
 import React from 'react';
 import { cn } from '@/lib/utils';
 import { Triangle } from 'lucide-react';
+import { format } from 'date-fns';
+import { sv } from 'date-fns/locale';
 
 export interface Task {
   id: string;
@@ -68,13 +69,10 @@ const TaskCard = ({ task, onComplete, onClick }: TaskCardProps) => {
       onClick={() => onClick(task)}
     >
       <div className="flex-1">
-        <div className="flex items-center gap-2 mb-1">
-          <h3 className={cn(
-            "font-medium text-lg",
-            task.isCompleted && "line-through"
-          )}>
-            {task.title}
-          </h3>
+        <div className="flex items-center justify-between mb-2">
+          <div className="text-sm text-gray-500 font-medium">
+            {format(task.dueDate, 'd MMM', { locale: sv })}
+          </div>
           <div className="flex items-center gap-1">
             {shouldShowTriangle && (
               <Triangle className="h-3 w-3 text-red-600 fill-red-600" />
@@ -88,6 +86,13 @@ const TaskCard = ({ task, onComplete, onClick }: TaskCardProps) => {
             </span>
           </div>
         </div>
+        
+        <h3 className={cn(
+          "font-medium text-lg mb-1",
+          task.isCompleted && "line-through"
+        )}>
+          {task.title}
+        </h3>
         
         {task.description && (
           <p className="text-gray-600 text-sm">
