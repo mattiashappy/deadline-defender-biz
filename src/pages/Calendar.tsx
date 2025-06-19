@@ -1,9 +1,8 @@
-
 import React, { useState } from 'react';
 import Navbar from '@/components/Navbar';
 import BottomNav from '@/components/BottomNav';
 import { Calendar as CalendarIcon } from 'lucide-react';
-import { Task } from '@/components/TaskCard';
+import { Task } from '@/types/task';
 import { Calendar } from '@/components/ui/calendar';
 import { format } from 'date-fns';
 import { sv } from 'date-fns/locale';
