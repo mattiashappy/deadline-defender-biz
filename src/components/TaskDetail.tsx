@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Calendar, Clock, AlertCircle, CreditCard } from 'lucide-react';
+import { Calendar, Clock, AlertCircle } from 'lucide-react';
 import { Task } from '@/types/task';
 import { format, formatDistanceToNow } from 'date-fns';
 import { sv } from 'date-fns/locale';
@@ -88,16 +88,6 @@ const TaskDetail = ({ task, onClose, onComplete }: TaskDetailProps) => {
                 <span>{format(task.dueDate, 'MMM d, yyyy', { locale: sv })}</span>
               </div>
             </div>
-
-            {task.amount && (
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-gray-500">Belopp</span>
-                <div className="flex items-center font-medium text-gray-700">
-                  <CreditCard className="h-4 w-4 mr-1" />
-                  {task.amount.toLocaleString('sv-SE')} kr
-                </div>
-              </div>
-            )}
           </div>
 
           {task.penaltyWarning && (
