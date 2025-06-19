@@ -1,3 +1,4 @@
+
 import React, { createContext, useContext, useState, ReactNode } from 'react';
 import { Task } from '@/components/TaskCard';
 import { toast } from 'sonner';
@@ -6,9 +7,9 @@ import { toast } from 'sonner';
 const mockTasks: Task[] = [
   {
     id: '1',
-    title: 'Lämna in momsdeklaration',
-    description: 'Lämna in kvartalsvis momsdeklaration för Q1.',
-    dueDate: new Date(Date.now() + 24 * 60 * 60 * 1000), // Tomorrow
+    title: 'Momsdeklaration för maj 2025',
+    description: 'Deklarationen ska vara inskickad senaste den 14 juli 2025.',
+    dueDate: new Date(2025, 6, 14), // 14 juli 2025 (month is 0-indexed)
     category: 'Skatter',
     isCompleted: false,
     priority: 'high',
