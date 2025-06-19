@@ -20,6 +20,14 @@ const TaskManager = () => {
   } = useTaskContext();
 
   const filteredTasks = getFilteredTasks();
+  
+  // Sort tasks by days remaining (most urgent first)
+  const sortedTasks = [...filteredTasks].sort((a, b) => {
+    const daysRemainingA = Math.ceil((a.dueDate.getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24));
+    const daysRemainingB = Math.ceil((b.dueDate.getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24));
+    return daysRemainingA - daysRemainingB;
+  });
+  
   const upcomingPayments = getUpcomingPayments();
   const hasUpcomingPayments = upcomingPayments.length > 0;
 
@@ -37,13 +45,13 @@ const TaskManager = () => {
       
       <TaskListHeader 
         onAddTask={handleAddTask}
-        taskCount={filteredTasks.length}
+        taskCount={sortedTasks.length}
         selectedCompanies={selectedCompanies}
         onCompanySelectionChange={handleCompanySelectionChange}
       />
       
       <TaskList 
-        tasks={filteredTasks}
+        tasks={sortedTasks}
         onTaskComplete={handleTaskComplete}
         onTaskClick={handleTaskClick}
       />
