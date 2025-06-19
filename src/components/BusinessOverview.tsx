@@ -21,37 +21,52 @@ const BusinessOverview = ({
   nextPaymentDate,
   hasUpcomingPayments = false 
 }: BusinessOverviewProps) => {
-  // Mock transactions data
+  // Updated transactions data based on the image
   const transactions: Transaction[] = [
     {
       id: '1',
-      date: '2025-05-14',
-      description: 'Utbetalning',
-      amount: -8095
+      date: '2025-06-12',
+      description: 'Tillfälligt betalningsanstånd upphör',
+      amount: -55403
     },
     {
       id: '2',
-      date: '2025-05-12',
-      description: 'Moms jan 2025 - mars 2025',
-      amount: 8095
+      date: '2025-06-12',
+      description: 'Avgift för tillfälligt anstånd',
+      amount: -1995
     },
     {
       id: '3',
-      date: '2025-02-06',
-      description: 'Utbetalning',
-      amount: -848
+      date: '2025-06-12',
+      description: 'Debiterad preliminärskatt',
+      amount: -5916
     },
     {
       id: '4',
-      date: '2025-02-05',
-      description: 'Moms okt 2024 - dec 2024',
-      amount: 848
+      date: '2025-06-03',
+      description: 'Inbetalning bokförd 250602',
+      amount: 6000
     },
     {
       id: '5',
-      date: '2024-11-14',
-      description: 'Utbetalning',
-      amount: -453
+      date: '2025-06-01',
+      description: 'Kostnadsränta',
+      amount: -57
+    }
+  ];
+
+  const upcomingTransactions: Transaction[] = [
+    {
+      id: '6',
+      date: '2025-06-26',
+      description: 'Moms jan 2024 - dec 2024',
+      amount: -156959
+    },
+    {
+      id: '7',
+      date: '2025-07-14',
+      description: 'Debiterad preliminärskatt',
+      amount: -5916
     }
   ];
 
@@ -69,7 +84,7 @@ const BusinessOverview = ({
     <Collapsible className="bg-white rounded-lg shadow mb-6">
       <CollapsibleTrigger className="w-full p-5 text-left hover:bg-gray-50 transition-colors">
         <div className="flex justify-between items-center">
-          <h2 className="text-lg font-medium">Skattekonto</h2>
+          <h2 className="text-lg font-medium">Skattekonto - Saldo -63 500 kr</h2>
           <ChevronDown className="h-5 w-5 text-gray-500 transition-transform duration-200 data-[state=open]:rotate-180" />
         </div>
       </CollapsibleTrigger>
@@ -79,8 +94,8 @@ const BusinessOverview = ({
           {/* Saldo Section */}
           <div>
             <h3 className="text-lg font-semibold mb-2">Saldo</h3>
-            <div className="text-2xl font-bold text-green-600">
-              {formatAmount(accountBalance)}
+            <div className="text-2xl font-bold text-red-600">
+              -63 338 kr
             </div>
           </div>
 
@@ -108,11 +123,47 @@ const BusinessOverview = ({
             </div>
           </div>
 
-          {/* Link to Skattekonto */}
-          <div className="pt-3 border-t border-gray-200">
+          {/* Links */}
+          <div className="space-y-2">
             <button className="flex items-center text-blue-600 hover:text-blue-800 transition-colors">
               <ArrowRight className="h-4 w-4 mr-1" />
               <span className="text-sm font-medium">Skattekonto</span>
+            </button>
+            <button className="flex items-center text-blue-600 hover:text-blue-800 transition-colors">
+              <ArrowRight className="h-4 w-4 mr-1" />
+              <span className="text-sm font-medium">Utbetalningskonto</span>
+            </button>
+          </div>
+
+          {/* Kommande transaktioner Section */}
+          <div>
+            <h3 className="text-lg font-semibold mb-3">Kommande transaktioner</h3>
+            <div className="space-y-2">
+              {upcomingTransactions.map((transaction) => (
+                <div key={transaction.id} className="flex justify-between items-center py-2 border-b border-gray-100 last:border-b-0">
+                  <div className="flex-1">
+                    <div className="text-sm text-gray-600">
+                      {formatDate(transaction.date)}
+                    </div>
+                    <div className="font-medium text-gray-900">
+                      {transaction.description}
+                    </div>
+                  </div>
+                  <div className={`font-medium ${
+                    transaction.amount >= 0 ? 'text-green-600' : 'text-red-600'
+                  }`}>
+                    {formatAmount(transaction.amount)}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Link to calculate amount */}
+          <div className="pt-3 border-t border-gray-200">
+            <button className="flex items-center text-blue-600 hover:text-blue-800 transition-colors">
+              <ArrowRight className="h-4 w-4 mr-1" />
+              <span className="text-sm font-medium">Räkna ut belopp att betala eller få tillbaka</span>
             </button>
           </div>
 
@@ -120,7 +171,7 @@ const BusinessOverview = ({
           <div className="text-xs text-gray-500 pt-2">
             Informationen om saldo och senaste transaktioner
             <br />
-            uppdaterades senast den 12 juni 2025 kl. 03:03.
+            uppdaterades senast den 19 juni 2025 kl. 03:03.
           </div>
         </div>
       </CollapsibleContent>
