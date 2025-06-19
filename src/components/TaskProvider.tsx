@@ -1,4 +1,3 @@
-
 import React, { createContext, useContext, useState, ReactNode } from 'react';
 import { Task } from '@/components/TaskCard';
 import { toast } from 'sonner';
@@ -19,8 +18,8 @@ const mockTasks: Task[] = [
   },
   {
     id: '2',
-    title: 'Betala arbetsgivaravgifter',
-    description: 'Hantera månatliga arbetsgivaravgifter.',
+    title: 'Lämna arbetsgivardeklaration',
+    description: 'Lämna in arbetsgivardeklaration för Juni 2025.',
     dueDate: new Date(Date.now() + 24 * 60 * 60 * 1000), // Tomorrow
     category: 'Lön',
     isCompleted: false,
