@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { Calendar, Clock, AlertCircle, CreditCard } from 'lucide-react';
-import { Task } from './TaskCard';
+import { Task } from '@/types/task';
 import { format, formatDistanceToNow } from 'date-fns';
 import { sv } from 'date-fns/locale';
 import { Button } from '@/components/ui/button';

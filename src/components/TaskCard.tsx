@@ -4,19 +4,7 @@ import { cn } from '@/lib/utils';
 import { Triangle } from 'lucide-react';
 import { format } from 'date-fns';
 import { sv } from 'date-fns/locale';
-
-export interface Task {
-  id: string;
-  title: string;
-  description?: string;
-  dueDate: Date;
-  category: string;
-  isCompleted: boolean;
-  priority: 'high' | 'medium' | 'low';
-  amount?: number;
-  penaltyWarning?: string;
-  companyId?: string;
-}
+import { Task } from '@/types/task';
 
 interface TaskCardProps {
   task: Task;

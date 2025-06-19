@@ -1,7 +1,8 @@
 
 import React from 'react';
-import TaskCard, { Task } from '@/components/TaskCard';
+import TaskCard from '@/components/TaskCard';
 import EmptyTasksList from '@/components/EmptyTasksList';
+import { Task } from '@/types/task';
 
 interface TaskListProps {
   tasks: Task[];
