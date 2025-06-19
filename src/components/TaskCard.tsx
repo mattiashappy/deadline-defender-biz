@@ -27,22 +27,52 @@ const TaskCard = ({ task, onComplete, onClick }: TaskCardProps) => {
     onComplete(task.id);
   };
 
+  const daysRemaining = Math.ceil((task.dueDate.getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24));
+  const isOverdue = daysRemaining < 0;
+  const isHighPriority = task.priority === 'high';
+
+  const getBorderColor = () => {
+    if (isOverdue) return 'border-red-500';
+    if (isHighPriority) return 'border-red-400';
+    return 'border-gray-200';
+  };
+
+  const getStatusColor = () => {
+    if (isOverdue) return 'text-red-600';
+    if (isHighPriority) return 'text-red-500';
+    return 'text-gray-600';
+  };
+
+  const getStatusText = () => {
+    if (isOverdue) return `Försenad med ${Math.abs(daysRemaining)} dagar`;
+    if (isHighPriority) return 'Hög';
+    return '';
+  };
+
   return (
     <div 
       className={cn(
-        "p-4 rounded-lg border-2 cursor-pointer transition-all hover:shadow-md bg-white border-gray-200",
+        "p-4 rounded-lg border-2 cursor-pointer transition-all hover:shadow-md bg-white",
+        getBorderColor(),
         task.isCompleted && "opacity-60"
       )}
       onClick={() => onClick(task)}
     >
       <div className="flex items-start justify-between">
         <div className="flex-1 pr-4">
-          <h3 className={cn(
-            "font-medium text-lg mb-1",
-            task.isCompleted && "line-through"
-          )}>
-            {task.title}
-          </h3>
+          <div className="flex items-center gap-2 mb-1">
+            <h3 className={cn(
+              "font-medium text-lg",
+              task.isCompleted && "line-through"
+            )}>
+              {task.title}
+            </h3>
+            {(isOverdue || isHighPriority) && (
+              <span className={cn("text-xs font-medium px-2 py-1 rounded-full bg-red-50", getStatusColor())}>
+                {getStatusText()}
+              </span>
+            )}
+          </div>
           
           {task.description && (
             <p className="text-gray-600 text-sm">
