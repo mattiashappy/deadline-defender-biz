@@ -97,7 +97,7 @@ const SettingsPage = () => {
 
             <SettingsItem
               icon={Globe}
-              title="Språk och region"
+              title="Språk"
             />
 
             <SettingsItem
