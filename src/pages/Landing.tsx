@@ -155,14 +155,14 @@ const Landing = () => {
               <div className="bg-gradient-to-br from-primary/10 to-accent/10 rounded-2xl p-8 text-center">
                 <div className="bg-white rounded-xl p-6 shadow-sm">
                   <h3 className="text-xl font-semibold text-gray-900 mb-4">
-                    Spara tusentals kronor årligen
+                    Tillsammans har vi sparat miljoner
                   </h3>
                   <p className="text-gray-600 mb-6">
-                    En enda missad momsdeklaration kan kosta dig 1 250 kr i förseningsavgift. 
-                    Vår app hjälper dig undvika alla sådana kostnader.
+                    Våra användare har tillsammans sparat över 3,2 miljoner kronor i förseningsavgifter 
+                    tack vare Bättrekoll.se:s smarta påminnelser.
                   </p>
-                  <div className="text-3xl font-bold text-primary mb-2">1 250 kr</div>
-                  <div className="text-sm text-gray-500">Förseningsavgift per missad deadline</div>
+                  <div className="text-3xl font-bold text-primary mb-2">3,2 miljoner kr</div>
+                  <div className="text-sm text-gray-500">Sparade förseningsavgifter totalt</div>
                 </div>
               </div>
             </div>
