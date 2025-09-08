@@ -57,15 +57,25 @@ const Landing = () => {
 
       {/* Hero Section */}
       <main>
-        <section className="relative py-20 sm:py-24 lg:py-32">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="relative py-20 sm:py-24 lg:py-32 overflow-hidden">
+          {/* Background Image */}
+          <div className="absolute inset-0 z-0">
+            <img 
+              src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2070&q=80" 
+              alt="Modern office background" 
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/80 via-primary/60 to-accent/70"></div>
+          </div>
+          
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center">
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6">
                 Aldrig mer missade
-                <span className="text-primary block">skattedeadlines</span>
+                <span className="text-white/90 block">skattedeadlines</span>
               </h1>
               
-              <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+              <p className="text-xl text-white/90 mb-8 max-w-3xl mx-auto">
                 Bättrekoll.se hjälper svenska företag att hålla koll på alla viktiga datum för skatter, 
                 momsdeklarationer och andra myndighetskrav. Slipp böter och förseningsavgifter.
               </p>
@@ -75,17 +85,17 @@ const Landing = () => {
                   href="https://apps.apple.com/se/app/deadline-defender-biz" 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 bg-black text-white px-8 py-4 rounded-xl hover:bg-gray-800 transition-colors text-lg"
+                  className="inline-flex items-center gap-3 bg-white text-black px-8 py-4 rounded-xl hover:bg-gray-100 transition-colors text-lg shadow-lg"
                 >
                   <Apple className="h-8 w-8" />
                   <div className="flex flex-col items-start leading-tight">
-                    <span className="text-sm opacity-90">Ladda ner på</span>
+                    <span className="text-sm opacity-70">Ladda ner på</span>
                     <span className="font-semibold text-xl">App Store</span>
                   </div>
                 </a>
               </div>
 
-              <div className="text-sm text-gray-500">
+              <div className="text-sm text-white/70">
                 Gratis att ladda ner • Tillgänglig för iPhone och iPad
               </div>
             </div>
