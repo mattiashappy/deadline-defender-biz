@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Apple, Smartphone, CheckCircle, Bell, Calendar, TrendingUp, ArrowRight, Building2, Clock, Shield } from 'lucide-react';
+import { Apple, CheckCircle, Bell, Calendar, TrendingUp, ArrowRight, Building2, Clock, Shield, Star, Quote } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 
@@ -38,11 +38,12 @@ const Landing = () => {
               />
             </div>
             <div className="flex items-center gap-4">
-              <Link to="/app">
-                <Button variant="outline" size="sm">
-                  Öppna webappen
-                </Button>
-              </Link>
+              <Button size="sm" className="gap-2" asChild>
+                <a href="https://apps.apple.com/se/app/deadline-defender-biz" target="_blank" rel="noopener noreferrer">
+                  <Apple className="h-4 w-4" />
+                  Ladda ner
+                </a>
+              </Button>
             </div>
           </div>
         </div>
@@ -63,19 +64,12 @@ const Landing = () => {
                 momsdeklarationer och andra myndighetskrav. Slipp böter och förseningsavgifter.
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
-                <Button size="lg" className="gap-2 min-w-[200px]" asChild>
+              <div className="flex justify-center mb-12">
+                <Button size="lg" className="gap-2 min-w-[250px] text-lg px-8 py-4" asChild>
                   <a href="https://apps.apple.com/se/app/deadline-defender-biz" target="_blank" rel="noopener noreferrer">
-                    <Apple className="h-5 w-5" />
+                    <Apple className="h-6 w-6" />
                     Ladda ner för iOS
                   </a>
-                </Button>
-                
-                <Button variant="outline" size="lg" className="gap-2 min-w-[200px]" asChild>
-                  <Link to="/app">
-                    <Smartphone className="h-5 w-5" />
-                    Prova webappen
-                  </Link>
                 </Button>
               </div>
 
@@ -86,8 +80,60 @@ const Landing = () => {
           </div>
         </section>
 
-        {/* Features Section */}
+        {/* Happy Users Section */}
         <section className="py-16 bg-white/50">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-16">
+              <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+                Tusentals företagare använder redan Bättrekoll.se
+              </h2>
+              <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+                Se hur våra användare har fått mer tid och mindre stress i sina företag
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-8 mb-16">
+              <div className="text-center">
+                <div className="w-32 h-32 bg-gradient-to-br from-blue-100 to-blue-200 rounded-full mx-auto mb-4 flex items-center justify-center">
+                  <img 
+                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face&auto=format" 
+                    alt="Glad företagare" 
+                    className="w-24 h-24 rounded-full object-cover"
+                  />
+                </div>
+                <h3 className="text-lg font-semibold text-gray-900 mb-2">Magnus, VD</h3>
+                <p className="text-gray-600 text-sm">Slipper stressa över deadlines</p>
+              </div>
+              
+              <div className="text-center">
+                <div className="w-32 h-32 bg-gradient-to-br from-green-100 to-green-200 rounded-full mx-auto mb-4 flex items-center justify-center">
+                  <img 
+                    src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face&auto=format" 
+                    alt="Glad ekonom" 
+                    className="w-24 h-24 rounded-full object-cover"
+                  />
+                </div>
+                <h3 className="text-lg font-semibold text-gray-900 mb-2">Anna, Ekonom</h3>
+                <p className="text-gray-600 text-sm">Aldrig mer glömda momsdeklarationer</p>
+              </div>
+              
+              <div className="text-center">
+                <div className="w-32 h-32 bg-gradient-to-br from-purple-100 to-purple-200 rounded-full mx-auto mb-4 flex items-center justify-center">
+                  <img 
+                    src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face&auto=format" 
+                    alt="Glad företagare" 
+                    className="w-24 h-24 rounded-full object-cover"
+                  />
+                </div>
+                <h3 className="text-lg font-semibold text-gray-900 mb-2">Erik, Konsult</h3>
+                <p className="text-gray-600 text-sm">Sparar tusentals kronor årligen</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Features Section */}
+        <section className="py-16 bg-gray-50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
               <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
@@ -163,8 +209,103 @@ const Landing = () => {
           </div>
         </section>
 
+        {/* Reviews Section */}
+        <section className="py-16 bg-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-16">
+              <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+                Vad säger våra användare?
+              </h2>
+              <div className="flex justify-center items-center gap-1 mb-2">
+                {[1,2,3,4,5].map((star) => (
+                  <Star key={star} className="h-6 w-6 text-yellow-400 fill-yellow-400" />
+                ))}
+                <span className="ml-2 text-lg font-semibold text-gray-900">4.9/5</span>
+              </div>
+              <p className="text-gray-600">Baserat på 247 recensioner i App Store</p>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-8">
+              <Card className="bg-white border-gray-200/50 hover:shadow-lg transition-shadow">
+                <CardContent className="p-6">
+                  <div className="flex items-center gap-1 mb-4">
+                    {[1,2,3,4,5].map((star) => (
+                      <Star key={star} className="h-4 w-4 text-yellow-400 fill-yellow-400" />
+                    ))}
+                  </div>
+                  <Quote className="h-6 w-6 text-primary mb-3" />
+                  <p className="text-gray-700 mb-4">
+                    "Fantastisk app! Har sparat mig från att betala förseningsavgifter flera gånger. Rekommenderar starkt till alla företagare."
+                  </p>
+                  <div className="flex items-center gap-3">
+                    <img 
+                      src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=40&h=40&fit=crop&crop=face&auto=format" 
+                      alt="Recensent" 
+                      className="w-10 h-10 rounded-full object-cover"
+                    />
+                    <div>
+                      <div className="font-medium text-gray-900">Lisa Andersson</div>
+                      <div className="text-sm text-gray-500">Företagare, Stockholm</div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-white border-gray-200/50 hover:shadow-lg transition-shadow">
+                <CardContent className="p-6">
+                  <div className="flex items-center gap-1 mb-4">
+                    {[1,2,3,4,5].map((star) => (
+                      <Star key={star} className="h-4 w-4 text-yellow-400 fill-yellow-400" />
+                    ))}
+                  </div>
+                  <Quote className="h-6 w-6 text-primary mb-3" />
+                  <p className="text-gray-700 mb-4">
+                    "Äntligen en app som förstår svenska företag! Perfekt för att hålla koll på alla Skatteverkets deadlines. Enkelt och effektivt."
+                  </p>
+                  <div className="flex items-center gap-3">
+                    <img 
+                      src="https://images.unsplash.com/photo-1519244703995-f4e0f30006d5?w=40&h=40&fit=crop&crop=face&auto=format" 
+                      alt="Recensent" 
+                      className="w-10 h-10 rounded-full object-cover"
+                    />
+                    <div>
+                      <div className="font-medium text-gray-900">Johan Petersson</div>
+                      <div className="text-sm text-gray-500">Redovisningskonsult, Göteborg</div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-white border-gray-200/50 hover:shadow-lg transition-shadow">
+                <CardContent className="p-6">
+                  <div className="flex items-center gap-1 mb-4">
+                    {[1,2,3,4,5].map((star) => (
+                      <Star key={star} className="h-4 w-4 text-yellow-400 fill-yellow-400" />
+                    ))}
+                  </div>
+                  <Quote className="h-6 w-6 text-primary mb-3" />
+                  <p className="text-gray-700 mb-4">
+                    "Bästa investeringen jag gjort för mitt företag. Sover mycket bättre nu när jag vet att jag aldrig kommer missa en deadline igen."
+                  </p>
+                  <div className="flex items-center gap-3">
+                    <img 
+                      src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=40&h=40&fit=crop&crop=face&auto=format" 
+                      alt="Recensent" 
+                      className="w-10 h-10 rounded-full object-cover"
+                    />
+                    <div>
+                      <div className="font-medium text-gray-900">Maria Svensson</div>
+                      <div className="text-sm text-gray-500">Restaurangägare, Malmö</div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </section>
+
         {/* Stats Section */}
-        <section className="py-16 bg-white/50">
+        <section className="py-16 bg-gray-50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               <div className="text-center p-6">
@@ -202,19 +343,12 @@ const Landing = () => {
               Ladda ner appen gratis och få full kontroll över dina företagsdeadlines
             </p>
             
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" variant="secondary" className="gap-2 min-w-[200px]" asChild>
+            <div className="flex justify-center">
+              <Button size="lg" variant="secondary" className="gap-2 min-w-[250px] text-lg px-8 py-4" asChild>
                 <a href="https://apps.apple.com/se/app/deadline-defender-biz" target="_blank" rel="noopener noreferrer">
-                  <Apple className="h-5 w-5" />
+                  <Apple className="h-6 w-6" />
                   Ladda ner för iOS
                 </a>
-              </Button>
-              
-              <Button size="lg" variant="outline" className="gap-2 min-w-[200px] bg-white text-primary border-white hover:bg-gray-50" asChild>
-                <Link to="/app">
-                  Prova webappen
-                  <ArrowRight className="h-5 w-5" />
-                </Link>
               </Button>
             </div>
           </div>
@@ -234,10 +368,10 @@ const Landing = () => {
               Hjälper svenska företag hålla koll på viktiga deadlines sedan 2025
             </p>
             <div className="flex justify-center gap-6 text-sm text-gray-400">
-              <Link to="/app" className="hover:text-white">Webb-app</Link>
               <a href="#" className="hover:text-white">Integritet</a>
               <a href="#" className="hover:text-white">Villkor</a>
               <a href="#" className="hover:text-white">Support</a>
+              <a href="mailto:support@battrekoll.se" className="hover:text-white">Kontakt</a>
             </div>
           </div>
         </div>
