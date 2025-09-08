@@ -103,83 +103,6 @@ const Landing = () => {
         </section>
 
         {/* Reviews Section */}
-        <section className="py-16 bg-white/50">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
-                Allt du behöver för att hålla koll
-              </h2>
-              <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                Vår app samlar alla viktiga företagsdatum på ett ställe och påminner dig i tid
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-8">
-              {features.map((feature, index) => (
-                <Card key={index} className="text-center p-6 bg-white/80 backdrop-blur-sm border-gray-200/50 hover:shadow-lg transition-shadow">
-                  <CardContent className="pt-6">
-                    <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <feature.icon className="h-8 w-8 text-primary" />
-                    </div>
-                    <h3 className="text-xl font-semibold text-gray-900 mb-3">
-                      {feature.title}
-                    </h3>
-                    <p className="text-gray-600">
-                      {feature.description}
-                    </p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Benefits Section */}
-        <section className="py-16">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <div>
-                <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
-                  Slipp böter och förseningsavgifter
-                </h2>
-                <p className="text-lg text-gray-600 mb-8">
-                  Skatteverket och andra myndigheter tar ut höga avgifter för försenade inlämningar. 
-                  Med Bättrekoll.se får du alla påminnelser du behöver för att alltid vara i tid.
-                </p>
-                
-                <ul className="space-y-4">
-                  {[
-                    'Automatiska påminnelser för momsdeklarationer',
-                    'Övervakning av ditt skattekontosaldo',
-                    'Påminnelser om årsredovisningar och andra rapporter',
-                    'Stöd för flera bolag samtidigt'
-                  ].map((benefit, index) => (
-                    <li key={index} className="flex items-center gap-3">
-                      <CheckCircle className="h-5 w-5 text-green-500 flex-shrink-0" />
-                      <span className="text-gray-700">{benefit}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              
-              <div className="bg-gradient-to-br from-primary/10 to-accent/10 rounded-2xl p-8 text-center">
-                <div className="bg-white rounded-xl p-6 shadow-sm">
-                  <h3 className="text-xl font-semibold text-gray-900 mb-4">
-                    Tillsammans har vi sparat miljoner
-                  </h3>
-                  <p className="text-gray-600 mb-6">
-                    Våra användare har tillsammans sparat över 3,2 miljoner kronor i förseningsavgifter 
-                    tack vare Bättrekoll.se:s smarta påminnelser.
-                  </p>
-                  <div className="text-3xl font-bold text-primary mb-2">3,2 miljoner kr</div>
-                  <div className="text-sm text-gray-500">Sparade förseningsavgifter totalt</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Reviews Section */}
         <section className="py-16 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
@@ -270,6 +193,83 @@ const Landing = () => {
                   </div>
                 </CardContent>
               </Card>
+            </div>
+          </div>
+        </section>
+
+        {/* Features Section */}
+        <section className="py-16 bg-gray-50">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-16">
+              <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+                Allt du behöver för att hålla koll
+              </h2>
+              <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+                Vår app samlar alla viktiga företagsdatum på ett ställe och påminner dig i tid
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-8">
+              {features.map((feature, index) => (
+                <Card key={index} className="text-center p-6 bg-white/80 backdrop-blur-sm border-gray-200/50 hover:shadow-lg transition-shadow">
+                  <CardContent className="pt-6">
+                    <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                      <feature.icon className="h-8 w-8 text-primary" />
+                    </div>
+                    <h3 className="text-xl font-semibold text-gray-900 mb-3">
+                      {feature.title}
+                    </h3>
+                    <p className="text-gray-600">
+                      {feature.description}
+                    </p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Benefits Section */}
+        <section className="py-16">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              <div>
+                <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
+                  Slipp böter och förseningsavgifter
+                </h2>
+                <p className="text-lg text-gray-600 mb-8">
+                  Skatteverket och andra myndigheter tar ut höga avgifter för försenade inlämningar. 
+                  Med Bättrekoll.se får du alla påminnelser du behöver för att alltid vara i tid.
+                </p>
+                
+                <ul className="space-y-4">
+                  {[
+                    'Automatiska påminnelser för momsdeklarationer',
+                    'Övervakning av ditt skattekontosaldo',
+                    'Påminnelser om årsredovisningar och andra rapporter',
+                    'Stöd för flera bolag samtidigt'
+                  ].map((benefit, index) => (
+                    <li key={index} className="flex items-center gap-3">
+                      <CheckCircle className="h-5 w-5 text-green-500 flex-shrink-0" />
+                      <span className="text-gray-700">{benefit}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              
+              <div className="bg-gradient-to-br from-primary/10 to-accent/10 rounded-2xl p-8 text-center">
+                <div className="bg-white rounded-xl p-6 shadow-sm">
+                  <h3 className="text-xl font-semibold text-gray-900 mb-4">
+                    Tillsammans har vi sparat miljoner
+                  </h3>
+                  <p className="text-gray-600 mb-6">
+                    Våra användare har tillsammans sparat över 3,2 miljoner kronor i förseningsavgifter 
+                    tack vare Bättrekoll.se:s smarta påminnelser.
+                  </p>
+                  <div className="text-3xl font-bold text-primary mb-2">3,2 miljoner kr</div>
+                  <div className="text-sm text-gray-500">Sparade förseningsavgifter totalt</div>
+                </div>
+              </div>
             </div>
           </div>
         </section>
