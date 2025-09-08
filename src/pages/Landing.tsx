@@ -60,12 +60,8 @@ const Landing = () => {
         <section className="relative py-20 sm:py-24 lg:py-32 overflow-hidden">
           {/* Background Image */}
           <div className="absolute inset-0 z-0">
-            <img 
-              src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2070&q=80" 
-              alt="Modern office background" 
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/80 via-primary/60 to-accent/70"></div>
+            <div className="w-full h-full bg-gradient-to-br from-blue-600 via-purple-600 to-blue-800"></div>
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/70 via-primary/50 to-accent/60"></div>
           </div>
           
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
