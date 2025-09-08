@@ -64,15 +64,24 @@ export default {
 					ring: 'hsl(var(--sidebar-ring))'
 				},
         purple: {
-          DEFAULT: '#392f5a', // Main purple color
-          light: '#5e4d8b', // Lighter shade
-          dark: '#2a2341', // Darker shade
-          accent: '#8a6fb2', // Accent purple
-          50: '#f5f3fa', // Very light purple for backgrounds
+          50: 'hsl(252, 32%, 97%)',
+          100: 'hsl(252, 32%, 92%)',
+          200: 'hsl(252, 32%, 85%)',
+          300: 'hsl(252, 32%, 75%)',
+          400: 'hsl(252, 32%, 60%)',
+          500: 'hsl(252, 32%, 45%)',
+          600: 'hsl(252, 32%, 35%)',
+          700: 'hsl(252, 32%, 27%)',
+          800: 'hsl(252, 32%, 20%)',
+          900: 'hsl(252, 32%, 15%)',
+          DEFAULT: 'hsl(252, 32%, 27%)',
+          light: 'hsl(252, 32%, 45%)',
+          dark: 'hsl(252, 32%, 15%)',
+          accent: 'hsl(252, 32%, 32%)',
         },
         appGreen: {
-          DEFAULT: '#4caf50',
-          light: '#81c784',
+          DEFAULT: 'hsl(122, 39%, 49%)',
+          light: 'hsl(122, 39%, 65%)',
         }
       },
 			borderRadius: {
