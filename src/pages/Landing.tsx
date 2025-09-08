@@ -38,12 +38,18 @@ const Landing = () => {
               />
             </div>
             <div className="flex items-center gap-4">
-              <Button size="sm" className="gap-2" asChild>
-                <a href="https://apps.apple.com/se/app/deadline-defender-biz" target="_blank" rel="noopener noreferrer">
-                  <Apple className="h-4 w-4" />
-                  Ladda ner
-                </a>
-              </Button>
+              <a 
+                href="https://apps.apple.com/se/app/deadline-defender-biz" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-black text-white px-4 py-2 rounded-lg hover:bg-gray-800 transition-colors"
+              >
+                <Apple className="h-5 w-5" />
+                <div className="flex flex-col items-start text-xs leading-tight">
+                  <span className="text-xs opacity-90">Ladda ner på</span>
+                  <span className="font-semibold">App Store</span>
+                </div>
+              </a>
             </div>
           </div>
         </div>
@@ -65,12 +71,18 @@ const Landing = () => {
               </p>
 
               <div className="flex justify-center mb-12">
-                <Button size="lg" className="gap-2 min-w-[250px] text-lg px-8 py-4" asChild>
-                  <a href="https://apps.apple.com/se/app/deadline-defender-biz" target="_blank" rel="noopener noreferrer">
-                    <Apple className="h-6 w-6" />
-                    Ladda ner för iOS
-                  </a>
-                </Button>
+                <a 
+                  href="https://apps.apple.com/se/app/deadline-defender-biz" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-3 bg-black text-white px-8 py-4 rounded-xl hover:bg-gray-800 transition-colors text-lg"
+                >
+                  <Apple className="h-8 w-8" />
+                  <div className="flex flex-col items-start leading-tight">
+                    <span className="text-sm opacity-90">Ladda ner på</span>
+                    <span className="font-semibold text-xl">App Store</span>
+                  </div>
+                </a>
               </div>
 
               <div className="text-sm text-gray-500">
@@ -80,60 +92,8 @@ const Landing = () => {
           </div>
         </section>
 
-        {/* Happy Users Section */}
+        {/* Reviews Section */}
         <section className="py-16 bg-white/50">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
-                Tusentals företagare använder redan Bättrekoll.se
-              </h2>
-              <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                Se hur våra användare har fått mer tid och mindre stress i sina företag
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-8 mb-16">
-              <div className="text-center">
-                <div className="w-32 h-32 bg-gradient-to-br from-blue-100 to-blue-200 rounded-full mx-auto mb-4 flex items-center justify-center">
-                  <img 
-                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face&auto=format" 
-                    alt="Glad företagare" 
-                    className="w-24 h-24 rounded-full object-cover"
-                  />
-                </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">Magnus, VD</h3>
-                <p className="text-gray-600 text-sm">Slipper stressa över deadlines</p>
-              </div>
-              
-              <div className="text-center">
-                <div className="w-32 h-32 bg-gradient-to-br from-green-100 to-green-200 rounded-full mx-auto mb-4 flex items-center justify-center">
-                  <img 
-                    src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face&auto=format" 
-                    alt="Glad ekonom" 
-                    className="w-24 h-24 rounded-full object-cover"
-                  />
-                </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">Anna, Ekonom</h3>
-                <p className="text-gray-600 text-sm">Aldrig mer glömda momsdeklarationer</p>
-              </div>
-              
-              <div className="text-center">
-                <div className="w-32 h-32 bg-gradient-to-br from-purple-100 to-purple-200 rounded-full mx-auto mb-4 flex items-center justify-center">
-                  <img 
-                    src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face&auto=format" 
-                    alt="Glad företagare" 
-                    className="w-24 h-24 rounded-full object-cover"
-                  />
-                </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">Erik, Konsult</h3>
-                <p className="text-gray-600 text-sm">Sparar tusentals kronor årligen</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Features Section */}
-        <section className="py-16 bg-gray-50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
               <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
@@ -344,12 +304,18 @@ const Landing = () => {
             </p>
             
             <div className="flex justify-center">
-              <Button size="lg" variant="secondary" className="gap-2 min-w-[250px] text-lg px-8 py-4" asChild>
-                <a href="https://apps.apple.com/se/app/deadline-defender-biz" target="_blank" rel="noopener noreferrer">
-                  <Apple className="h-6 w-6" />
-                  Ladda ner för iOS
-                </a>
-              </Button>
+              <a 
+                href="https://apps.apple.com/se/app/deadline-defender-biz" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 bg-black text-white px-8 py-4 rounded-xl hover:bg-gray-800 transition-colors text-lg"
+              >
+                <Apple className="h-8 w-8" />
+                <div className="flex flex-col items-start leading-tight">
+                  <span className="text-sm opacity-90">Ladda ner på</span>
+                  <span className="font-semibold text-xl">App Store</span>
+                </div>
+              </a>
             </div>
           </div>
         </section>
