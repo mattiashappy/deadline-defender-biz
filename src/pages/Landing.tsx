@@ -42,13 +42,13 @@ const Landing = () => {
                 href="https://apps.apple.com/se/app/deadline-defender-biz" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-black text-white px-4 py-2 rounded-lg hover:bg-gray-800 transition-colors"
+                className="hover:opacity-80 transition-opacity"
               >
-                <Apple className="h-5 w-5" />
-                <div className="flex flex-col items-start text-xs leading-tight">
-                  <span className="text-xs opacity-90">Ladda ner på</span>
-                  <span className="font-semibold">App Store</span>
-                </div>
+                <img 
+                  src="/lovable-uploads/06e227b8-01aa-4f8f-bd5e-ed1c0133cad2.png" 
+                  alt="Download on the App Store" 
+                  className="h-10"
+                />
               </a>
             </div>
           </div>
@@ -85,13 +85,13 @@ const Landing = () => {
                   href="https://apps.apple.com/se/app/deadline-defender-biz" 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 bg-white text-black px-8 py-4 rounded-xl hover:bg-gray-100 transition-colors text-lg shadow-lg"
+                  className="hover:opacity-80 transition-opacity"
                 >
-                  <Apple className="h-8 w-8" />
-                  <div className="flex flex-col items-start leading-tight">
-                    <span className="text-sm opacity-70">Ladda ner på</span>
-                    <span className="font-semibold text-xl">App Store</span>
-                  </div>
+                  <img 
+                    src="/lovable-uploads/06e227b8-01aa-4f8f-bd5e-ed1c0133cad2.png" 
+                    alt="Download on the App Store" 
+                    className="h-16"
+                  />
                 </a>
               </div>
 
@@ -289,13 +289,13 @@ const Landing = () => {
                 href="https://apps.apple.com/se/app/deadline-defender-biz" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 bg-black text-white px-8 py-4 rounded-xl hover:bg-gray-800 transition-colors text-lg"
+                className="hover:opacity-80 transition-opacity"
               >
-                <Apple className="h-8 w-8" />
-                <div className="flex flex-col items-start leading-tight">
-                  <span className="text-sm opacity-90">Ladda ner på</span>
-                  <span className="font-semibold text-xl">App Store</span>
-                </div>
+                <img 
+                  src="/lovable-uploads/06e227b8-01aa-4f8f-bd5e-ed1c0133cad2.png" 
+                  alt="Download on the App Store" 
+                  className="h-16"
+                />
               </a>
             </div>
           </div>
