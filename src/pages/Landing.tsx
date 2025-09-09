@@ -39,9 +39,9 @@ const Landing = () => {
             </div>
             
             <nav className="hidden md:flex items-center space-x-8">
-              <a href="#features" className="text-gray-600 hover:text-primary transition-colors font-medium">
+              <Link to="/funktioner" className="text-gray-600 hover:text-primary transition-colors font-medium">
                 Funktioner
-              </a>
+              </Link>
               <a href="#reviews" className="text-gray-600 hover:text-primary transition-colors font-medium">
                 Recensioner
               </a>
