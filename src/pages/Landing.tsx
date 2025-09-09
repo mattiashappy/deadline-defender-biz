@@ -27,32 +27,61 @@ const Landing = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary/5 via-white to-accent/5">
       {/* Header */}
-      <header className="bg-white/80 backdrop-blur-md border-b border-gray-200/50 sticky top-0 z-50">
+      <header className="bg-white shadow-lg shadow-primary/5 sticky top-0 z-50 border-b border-primary/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex items-center">
-              <img 
-                src="/lovable-uploads/1d605f69-7af3-4c01-8d56-72ab57cbe5e4.png" 
-                alt="Bättrekoll.se" 
-                className="h-8 brightness-0 saturate-100 hue-rotate-[280deg]"
-              />
+          <div className="flex justify-between items-center h-20">
+            <div className="flex items-center space-x-4">
+              <div className="flex items-center space-x-3">
+                <div className="w-10 h-10 bg-gradient-to-br from-primary to-primary/80 rounded-xl flex items-center justify-center shadow-lg">
+                  <img 
+                    src="/lovable-uploads/1d605f69-7af3-4c01-8d56-72ab57cbe5e4.png" 
+                    alt="Bättrekoll.se" 
+                    className="h-6 brightness-0 invert"
+                  />
+                </div>
+                <div className="hidden sm:block">
+                  <h1 className="text-xl font-bold text-gray-900">Bättrekoll.se</h1>
+                  <p className="text-xs text-gray-500">Deadline management</p>
+                </div>
+              </div>
             </div>
+            
+            <nav className="hidden md:flex items-center space-x-8">
+              <a href="#features" className="text-gray-600 hover:text-primary transition-colors font-medium">
+                Funktioner
+              </a>
+              <a href="#reviews" className="text-gray-600 hover:text-primary transition-colors font-medium">
+                Recensioner
+              </a>
+              <a href="#contact" className="text-gray-600 hover:text-primary transition-colors font-medium">
+                Kontakt
+              </a>
+            </nav>
+            
             <div className="flex items-center gap-4">
+              <div className="hidden sm:flex flex-col items-end text-right">
+                <span className="text-sm text-gray-600">Ladda ner gratis</span>
+                <div className="flex items-center text-xs text-yellow-500">
+                  <Star className="h-3 w-3 fill-current mr-1" />
+                  <span className="font-medium">4.9/5</span>
+                </div>
+              </div>
               <a 
                 href="https://apps.apple.com/se/app/deadline-defender-biz" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="hover:opacity-80 transition-opacity"
+                className="bg-gradient-to-r from-primary to-primary/90 text-white px-6 py-3 rounded-xl font-medium shadow-lg hover:shadow-xl hover:from-primary/90 hover:to-primary transition-all duration-200 flex items-center gap-2 group"
               >
-                <img 
-                  src="/lovable-uploads/06e227b8-01aa-4f8f-bd5e-ed1c0133cad2.png" 
-                  alt="Download on the App Store" 
-                  className="h-10"
-                />
+                <Apple className="h-4 w-4" />
+                <span className="hidden sm:inline">Ladda ner</span>
+                <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
               </a>
             </div>
           </div>
         </div>
+        
+        {/* Decorative gradient bar */}
+        <div className="h-1 bg-gradient-to-r from-primary via-accent to-primary"></div>
       </header>
 
       {/* Hero Section */}
@@ -99,7 +128,7 @@ const Landing = () => {
         </section>
 
         {/* Reviews Section */}
-        <section className="py-16 bg-white">
+        <section id="reviews" className="py-16 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
               <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
@@ -239,7 +268,7 @@ const Landing = () => {
         </section>
 
         {/* Features Section */}
-        <section className="py-16 bg-gray-50">
+        <section id="features" className="py-16 bg-gray-50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
               <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
@@ -299,7 +328,7 @@ const Landing = () => {
       </main>
 
       {/* Footer */}
-      <footer className="bg-gray-900 text-white py-12">
+      <footer id="contact" className="bg-gray-900 text-white py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <img 
