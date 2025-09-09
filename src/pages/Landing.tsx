@@ -34,7 +34,7 @@ const Landing = () => {
               <img 
                 src="/lovable-uploads/1d605f69-7af3-4c01-8d56-72ab57cbe5e4.png" 
                 alt="Bättrekoll.se" 
-                className="h-8 brightness-0 invert"
+                className="h-8 brightness-0 invert hue-rotate-[250deg] saturate-150"
               />
             </div>
             <div className="flex items-center gap-4">
