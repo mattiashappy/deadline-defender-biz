@@ -30,20 +30,12 @@ const Landing = () => {
       <header className="bg-white shadow-lg shadow-primary/5 sticky top-0 z-50 border-b border-primary/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-20">
-            <div className="flex items-center space-x-4">
-              <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 bg-gradient-to-br from-primary to-primary/80 rounded-xl flex items-center justify-center shadow-lg">
-                  <img 
-                    src="/lovable-uploads/1d605f69-7af3-4c01-8d56-72ab57cbe5e4.png" 
-                    alt="Bättrekoll.se" 
-                    className="h-6 brightness-0 invert"
-                  />
-                </div>
-                <div className="hidden sm:block">
-                  <h1 className="text-xl font-bold text-gray-900">Bättrekoll.se</h1>
-                  <p className="text-xs text-gray-500">Deadline management</p>
-                </div>
-              </div>
+            <div className="flex items-center">
+              <img 
+                src="/lovable-uploads/1d605f69-7af3-4c01-8d56-72ab57cbe5e4.png" 
+                alt="Bättrekoll.se" 
+                className="h-8 brightness-0 saturate-100 hue-rotate-[280deg]"
+              />
             </div>
             
             <nav className="hidden md:flex items-center space-x-8">
